@@ -171,7 +171,9 @@
 }
 [data-theme="dark"] .visit-map iframe { filter: invert(.9) hue-rotate(180deg) saturate(.5) brightness(.95) !important; }
 [data-theme="dark"] .portrait { box-shadow: 0 22px 50px -28px rgba(0, 0, 0, .8); }
-[data-theme="dark"] .steps::before { filter: invert(1) hue-rotate(180deg) brightness(1.2); }
+@media (min-width: 901px) {
+  [data-theme="dark"] .steps::before { filter: invert(1) hue-rotate(180deg) brightness(1.2); }
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 18px); }
@@ -536,6 +538,25 @@ section { padding: 5.5rem 0; }
 .step h3 { font-size: 1.04rem; }
 .step p { font-size: .95rem; margin: 0; }
 
+/* Με το scroll: η κυματιστή γραμμή σχεδιάζεται και κάθε βήμα «ανάβει» όταν τη φτάσει.
+   Το --p (0 → 1) το δίνει το script· χωρίς script ή με λιγότερη κίνηση όλα φαίνονται κανονικά */
+.steps.scrub::before {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(var(--p, 0) * 100%), transparent calc(var(--p, 0) * 100% + 4%));
+          mask-image: linear-gradient(to right, #000 calc(var(--p, 0) * 100%), transparent calc(var(--p, 0) * 100% + 4%));
+}
+.steps.scrub .step::before {
+  background: var(--paper); color: var(--sage);
+  box-shadow: 0 0 0 6px var(--paper), inset 0 0 0 1.5px var(--sage);
+  transition: background-color .45s ease, color .45s ease;
+}
+.steps.scrub .step.lit::before {
+  background: var(--sage); color: var(--on-sage); box-shadow: 0 0 0 6px var(--paper);
+  animation: step-pop .55s cubic-bezier(.3,1.5,.5,1);
+}
+.steps.scrub .step > * { opacity: .4; transition: opacity .5s ease; }
+.steps.scrub .step.lit > * { opacity: 1; }
+@keyframes step-pop { 45% { transform: scale(1.16); } }
+
 /* ============================================================
    Accordion
    ============================================================ */
@@ -631,19 +652,28 @@ details b { color: var(--ink); font-weight: 700; }
 [data-theme="dark"] .theme-toggle .sun { display: block; }
 [data-theme="dark"] .theme-toggle .moon { display: none; }
 
-/* Το πράσινο ίχνος του κέρσορα, πάνω από όλα αλλά κάτω από το μενού */
-.trail { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 45; }
+/* Κέρσορας: μια μικρή κουκκίδα που ακολουθεί ακριβώς, κι ένας λεπτός δακτύλιος που
+   έρχεται λίγο πιο αργά. Πάνω σε κουμπιά ο δακτύλιος παίρνει το σχήμα τους. Μόνο με ποντίκι */
+html.custom-cursor, html.custom-cursor * { cursor: none !important; }
+.cursor-dot, .cursor-ring {
+  position: fixed; left: 0; top: 0; z-index: 400; pointer-events: none;
+  opacity: 0; transition: opacity .25s ease;
+}
+.cursor-dot {
+  width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%;
+  background: var(--ink);
+}
 .cursor-ring {
-  position: fixed; left: 0; top: 0; z-index: 46; pointer-events: none;
-  width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
-  border: 1.5px solid var(--sage); opacity: 0;
-  transition: opacity .25s, width .25s, height .25s, margin .25s, background-color .25s;
+  width: 36px; height: 36px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
+  transition: opacity .25s ease, width .3s cubic-bezier(.2,.7,.2,1), height .3s cubic-bezier(.2,.7,.2,1),
+              border-color .25s, background-color .25s;
 }
-.cursor-ring.on { opacity: .55; }
-.cursor-ring.big {
-  width: 58px; height: 58px; margin: -29px 0 0 -29px;
-  background: var(--sage-soft); opacity: .8;
-}
+html.cursor-on .cursor-dot, html.cursor-on .cursor-ring { opacity: 1; }
+html.cursor-link .cursor-ring { width: 56px; height: 56px; border-color: var(--sage); background: var(--sage-soft); }
+html.cursor-link .cursor-dot, html.cursor-hug .cursor-dot { opacity: 0; }
+html.cursor-hug .cursor-ring { border-color: var(--sage); background: transparent; }
+html.cursor-down .cursor-ring { border-color: var(--sage-deep); }
 .magnetic { transition: transform .35s cubic-bezier(.2,.7,.2,1), background-color .2s, border-color .2s, color .2s; }
 
 /* Το γραφείο: στοιχεία αριστερά, χάρτης δεξιά */
@@ -668,6 +698,23 @@ button.btn { font-family: var(--sans); }
   .visit { grid-template-columns: 1fr; }
   .visit-map { min-height: 280px; }
 }
+
+/* Γραμμές για ώρες κρίσης: ήρεμο, ορατό, όχι τρομακτικό */
+.crisis {
+  display: flex; gap: 1.1rem; align-items: flex-start;
+  max-width: 40rem; margin: 2.4rem auto 0; padding: 1.4rem 1.5rem;
+  background: var(--surface); border: 1px solid var(--rule-soft);
+  border-left: 3px solid var(--plum); border-radius: 14px;
+}
+.crisis > svg { width: 24px; height: 24px; flex: none; margin-top: .15rem; fill: none; stroke: var(--plum);
+                stroke-width: 1.6; stroke-linejoin: round; }
+.crisis h3 { font-size: 1.02rem; margin-bottom: .35rem; }
+.crisis p { font-size: .93rem; margin-bottom: .7rem; }
+.crisis ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; font-size: .93rem; }
+.crisis li { display: grid; grid-template-columns: 3.6em 1fr; align-items: baseline; }
+.crisis a { text-decoration: none; color: var(--plum); }
+.crisis a b { font-size: 1.08rem; font-weight: 700; }
+.crisis a:hover { text-decoration: underline; }
 
 .privacy-note { max-width: 40rem; margin: 1.6rem auto 0; text-align: center;
                 font-size: .93rem; color: var(--ink-3); }
@@ -716,7 +763,18 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
   .hero-grid { grid-template-columns: 1fr; gap: 2.2rem; }
   .portrait { max-width: 300px; }
   .steps { grid-template-columns: 1fr; gap: 1.8rem; }
-  .steps::before { display: none; }
+  /* στο κινητό η γραμμή κατεβαίνει κάθετα δίπλα στα βήματα */
+  .steps::before {
+    top: 21px; bottom: 21px; left: 20px; right: auto; width: 2px; height: auto;
+    background: color-mix(in srgb, var(--plum) 45%, transparent);
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .steps.scrub::before {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--p, 0) * 100%), transparent calc(var(--p, 0) * 100% + 4%));
+            mask-image: linear-gradient(to bottom, #000 calc(var(--p, 0) * 100%), transparent calc(var(--p, 0) * 100% + 4%));
+  }
+  .step { padding-left: 62px; min-height: 42px; }
+  .step::before { position: absolute; left: 0; top: 0; margin: 0; }
   .services, .topics, .ways { grid-template-columns: 1fr; }
   section { padding: 4rem 0; }
   .wrap, .nav-in { padding: 0 1.4rem; }
@@ -1237,6 +1295,20 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
         Αρκεί το όνομά σας και ότι θα θέλατε μια πρώτη συνάντηση — τα υπόλοιπα τα λέμε
         στη συνεδρία, όπου προστατεύονται από το επαγγελματικό απόρρητο.
       </p>
+
+      <!-- Για ώρες κρίσης: η θεραπεύτρια δεν απαντά πάντα αμέσως. Οι αριθμοί ελέγχθηκαν τον Οκτώβριο 2026 -->
+      <aside class="crisis" aria-labelledby="crisis-h">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.2-9.4C1.6 8 3.9 4.5 7.4 4.5c2 0 3.6 1.1 4.6 2.6 1-1.5 2.6-2.6 4.6-2.6 3.5 0 5.8 3.5 4.6 7.1C19.5 16.4 12 21 12 21z"/></svg>
+        <div>
+          <h3 id="crisis-h">Αν τα πράγματα είναι δύσκολα αυτή τη στιγμή</h3>
+          <p>Δεν μπορώ πάντα να απαντήσω αμέσως. Αν σκέφτεστε να βλάψετε τον εαυτό σας ή
+          κάποιος κινδυνεύει, μη μείνετε μόνοι: υπάρχουν άνθρωποι που απαντούν τώρα.</p>
+          <ul>
+            <li><a href="tel:1018"><b>1018</b></a> Γραμμή Παρέμβασης για την Αυτοκτονία, όλο το 24ωρο, ανώνυμα</li>
+            <li><a href="tel:112"><b>112</b></a> Αριθμός έκτακτης ανάγκης</li>
+          </ul>
+        </div>
+      </aside>
     </div>
   </section>
 </main>
@@ -1318,6 +1390,27 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
     }
   }
 
+  // ---- Πώς ξεκινάμε: η γραμμή ενώνει τα βήματα όσο κατεβαίνει κανείς ----
+  var stepsBox = document.querySelector('.steps');
+  if (stepsBox && !reduce) {
+    var stepEls = stepsBox.querySelectorAll('.step');
+    stepsBox.classList.add('scrub');
+    var stepsTick = function () {
+      var r = stepsBox.getBoundingClientRect();
+      // 0 όταν η κορυφή φτάνει στο 90% της οθόνης, 1 όταν ανέβει στο 30%: απλώνεται σε
+      // αρκετό scroll ώστε να φαίνεται η γραμμή να «ταξιδεύει»
+      var p = (innerHeight * .9 - r.top) / (innerHeight * .6);
+      p = Math.min(Math.max(p, 0), 1);
+      stepsBox.style.setProperty('--p', p.toFixed(3));
+      stepEls.forEach(function (s, i) {
+        s.classList.toggle('lit', p >= i / stepEls.length + .02);
+      });
+    };
+    addEventListener('scroll', function () { requestAnimationFrame(stepsTick); }, { passive: true });
+    addEventListener('resize', stepsTick);
+    stepsTick();
+  }
+
   // ---- Word Rotate: ενήλικες → παιδιά και εφήβους → ζευγάρια → οικογένειες ----
   var rot = document.querySelector('.rotate');
   if (rot && !reduce) {
@@ -1357,95 +1450,55 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
     portrait.addEventListener('pointerleave', function () { portrait.style.transform = ''; });
   }
 
-  // Πράσινο ίχνος πίσω από τον κέρσορα: μια γραμμή που σβήνει και μικρά φύλλα που πέφτουν
+  // Επαγγελματικός κέρσορας + μαγνητικά κουμπιά (μόνο με ποντίκι, όχι σε αφή)
   if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    var cv = document.createElement('canvas');
-    cv.className = 'trail';
-    cv.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(cv);
-    var ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var pts = [], leaves = [], raf = 0, travel = 0, LIFE = 650, rgb = '79, 111, 88';
-    var readRgb = function () { rgb = getComputedStyle(document.documentElement).getPropertyValue('--sage-rgb').trim() || rgb; };
-    readRgb();
-    document.addEventListener('tv-theme', readRgb);
+    var root = document.documentElement;
+    var dot = document.createElement('div'), ring = document.createElement('div');
+    dot.className = 'cursor-dot'; ring.className = 'cursor-ring';
+    dot.setAttribute('aria-hidden', 'true'); ring.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(dot); document.body.appendChild(ring);
+    root.classList.add('custom-cursor');
 
-    var size = function () {
-      cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    size();
-    addEventListener('resize', size);
-
-    addEventListener('pointermove', function (e) {
-      var now = performance.now(), last = pts[pts.length - 1];
-      if (last) {
-        var d = Math.hypot(e.clientX - last.x, e.clientY - last.y);
-        if (d < 2) return;
-        travel += d;
-        if (travel > 90) {
-          travel = 0;
-          leaves.push({ x: e.clientX, y: e.clientY, t: now, r: Math.random() * 6.28,
-                        vx: (Math.random() - .5) * .4, spin: (Math.random() - .5) * .006 });
-        }
+    var mx = -100, my = -100, rx = -100, ry = -100, hug = null, cRaf = 0;
+    var size = function () { return root.classList.contains('cursor-link') ? 56 : 36; };
+    var tick = function () {
+      var tx = mx, ty = my, w, h;
+      if (hug) {
+        // ο δακτύλιος «αγκαλιάζει» το κουμπί και ακολουθεί το μαγνητικό του τράβηγμα
+        var r = hug.getBoundingClientRect();
+        tx = r.left + r.width / 2; ty = r.top + r.height / 2;
+        w = r.width + 10; h = r.height + 10;
+        ring.style.width = w + 'px'; ring.style.height = h + 'px';
+      } else {
+        w = h = size();
+        ring.style.width = ring.style.height = '';
       }
-      pts.push({ x: e.clientX, y: e.clientY, t: now });
-      if (!raf) raf = requestAnimationFrame(draw);
-    }, { passive: true });
-
-    var leaf = function (l, k, now) {
-      var age = now - l.t;
-      ctx.save();
-      ctx.translate(l.x + l.vx * age * .06, l.y + age * .035);
-      ctx.rotate(l.r + l.spin * age);
-      ctx.globalAlpha = k * .7;
-      ctx.fillStyle = 'rgb(' + rgb + ')';
-      ctx.beginPath();
-      ctx.moveTo(-6, 0);
-      ctx.quadraticCurveTo(0, -4.5, 6, 0);
-      ctx.quadraticCurveTo(0, 4.5, -6, 0);
-      ctx.fill();
-      ctx.restore();
-    };
-
-    var draw = function (now) {
-      ctx.clearRect(0, 0, innerWidth, innerHeight);
-      while (pts.length && now - pts[0].t > LIFE) pts.shift();
-      leaves = leaves.filter(function (l) { return now - l.t < 1300; });
-
-      ctx.lineCap = 'round';
-      for (var i = 1; i < pts.length - 1; i++) {
-        var a = pts[i - 1], b = pts[i], c = pts[i + 1];
-        var k = 1 - (now - b.t) / LIFE;
-        ctx.strokeStyle = 'rgba(' + rgb + ', ' + (k * .55) + ')';
-        ctx.lineWidth = 1 + k * 3.5;
-        ctx.beginPath();
-        ctx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2);
-        ctx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2);
-        ctx.stroke();
-      }
-      leaves.forEach(function (l) { leaf(l, 1 - (now - l.t) / 1300, now); });
-
-      raf = (pts.length || leaves.length) ? requestAnimationFrame(draw) : 0;
-    };
-
-    // Πράσινος δακτύλιος που ακολουθεί τον κέρσορα και μεγαλώνει πάνω σε συνδέσμους
-    var ring = document.createElement('div');
-    ring.className = 'cursor-ring';
-    ring.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(ring);
-    var rx = -100, ry = -100, tx = -100, ty = -100, ringRaf = 0;
-    var follow = function () {
       rx += (tx - rx) * .2; ry += (ty - ry) * .2;
-      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
-      ringRaf = (Math.abs(tx - rx) + Math.abs(ty - ry) > .3) ? requestAnimationFrame(follow) : 0;
+      var press = root.classList.contains('cursor-down') ? .88 : 1;
+      dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+      ring.style.transform = 'translate(' + (rx - w / 2) + 'px,' + (ry - h / 2) + 'px) scale(' + press + ')';
+      cRaf = (hug || Math.abs(tx - rx) + Math.abs(ty - ry) > .2) ? requestAnimationFrame(tick) : 0;
     };
+    var kick = function () { if (!cRaf) cRaf = requestAnimationFrame(tick); };
+
     addEventListener('pointermove', function (e) {
-      tx = e.clientX; ty = e.clientY;
-      ring.classList.add('on');
-      ring.classList.toggle('big', !!e.target.closest('a, button, summary'));
-      if (!ringRaf) ringRaf = requestAnimationFrame(follow);
+      if (e.pointerType !== 'mouse') return;
+      if (!root.classList.contains('cursor-on')) { rx = e.clientX; ry = e.clientY; }
+      mx = e.clientX; my = e.clientY;
+      root.classList.add('cursor-on');
+      var t = e.target.closest ? e.target : null;
+      hug = t && t.closest('.magnetic');
+      root.classList.toggle('cursor-hug', !!hug);
+      root.classList.toggle('cursor-link', !hug && !!(t && t.closest('a, button, summary, label')));
+      kick();
     }, { passive: true });
-    document.addEventListener('pointerleave', function () { ring.classList.remove('on'); });
+    document.addEventListener('pointerdown', function () { root.classList.add('cursor-down'); kick(); });
+    document.addEventListener('pointerup', function () { root.classList.remove('cursor-down'); kick(); });
+    // εκτός παραθύρου ή μέσα στον χάρτη (ξεχωριστή σελίδα): κρύβεται
+    document.addEventListener('mouseleave', function () { root.classList.remove('cursor-on'); });
+    document.querySelectorAll('iframe').forEach(function (f) {
+      f.addEventListener('mouseenter', function () { root.classList.remove('cursor-on'); });
+    });
 
     // Μαγνητικά κουμπιά: τραβιούνται λίγο προς τον κέρσορα
     document.querySelectorAll('.btn, .nav-cta').forEach(function (b) {

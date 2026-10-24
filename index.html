@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Κατερίνα Λαζαρίδου – Κλινική Ψυχολόγος MSc, ΑΠΘ – Συστημική Ψυχοθεραπεύτρια</title>
-<meta name="description" content="Κατερίνα Λαζαρίδου, κλινική ψυχολόγος MSc (ΑΠΘ) και συστημική ψυχοθεραπεύτρια στη Θεσσαλονίκη. Ατομική ψυχοθεραπεία ενηλίκων, παιδιά και έφηβοι, θεραπεία ζεύγους, συμβουλευτική γονέων. Δια ζώσης ή διαδικτυακά.">
+<meta name="description" content="Κατερίνα Λαζαρίδου, κλινική ψυχολόγος MSc (ΑΠΘ) και συστημική ψυχοθεραπεύτρια στη Θεσσαλονίκη. Ατομική ψυχοθεραπεία ενηλίκων, οικογενειακή ψυχοθεραπεία, θεραπεία ζεύγους, συμβουλευτική γονέων. Δια ζώσης ή διαδικτυακά.">
 <meta name="author" content="Κατερίνα Λαζαρίδου">
 
 <link rel="icon" href="./favicon.ico" sizes="32x32">
@@ -23,7 +23,7 @@
 <meta property="og:url" content="https://therapy-voices.com/">
 <meta property="og:site_name" content="Therapy Voices">
 <meta property="og:title" content="Κατερίνα Λαζαρίδου – Κλινική Ψυχολόγος MSc, ΑΠΘ – Συστημική Ψυχοθεραπεύτρια">
-<meta property="og:description" content="Κλινική ψυχολόγος MSc (ΑΠΘ) και συστημική ψυχοθεραπεύτρια στη Θεσσαλονίκη. Ενήλικες, παιδιά και έφηβοι, ζευγάρια, γονείς.">
+<meta property="og:description" content="Κλινική ψυχολόγος MSc (ΑΠΘ) και συστημική ψυχοθεραπεύτρια στη Θεσσαλονίκη. Ατομική, οικογενειακή, ζεύγους, συμβουλευτική γονέων.">
 <meta property="og:image" content="https://therapy-voices.com/katerina.jpg">
 <meta property="og:image:alt" content="Κατερίνα Λαζαρίδου">
 <meta name="twitter:card" content="summary">
@@ -496,16 +496,36 @@ section { padding: 5.5rem 0; }
 /* ============================================================
    Υπηρεσίες — τέσσερις ισότιμες, όχι σειρά
    ============================================================ */
-.services { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
-.service { padding: 1.8rem 0 2rem; border-top: 1px solid var(--rule); }
+/* Τέσσερις κάρτες δίπλα-δίπλα, με το ίδιο λεπτό πράσινο περίγραμμα και ένα σχεδιάκι από πάνω */
+.services { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
+.service {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: var(--surface); border-radius: 18px; padding: 2.2rem 1.4rem 1.9rem;
+  border: 1.5px solid color-mix(in srgb, var(--sage) 45%, transparent);
+  transition: transform .4s cubic-bezier(.2,.7,.2,1), border-color .25s, box-shadow .25s;
+}
+.service:hover {
+  transform: translateY(-4px); border-color: var(--sage);
+  box-shadow: 0 22px 44px -30px rgba(60, 86, 68, .55);
+}
+.service-ic {
+  width: 70px; height: 70px; border-radius: 50%; margin-bottom: 1.4rem; flex: none;
+  display: grid; place-items: center; color: var(--sage); background: var(--sage-soft);
+  /* δεύτερος λεπτός κύκλος γύρω του, σαν το κάδρο της φωτογραφίας */
+  box-shadow: 0 0 0 6px var(--surface), 0 0 0 7.5px color-mix(in srgb, var(--sage) 45%, transparent);
+}
+.service-ic svg { width: 40px; height: 40px; fill: none; stroke: currentColor;
+                  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .service h3 {
-  font-family: var(--sans); font-weight: 600; font-size: 1.22rem;
+  font-family: var(--sans); font-weight: 600; font-size: 1.12rem;
   letter-spacing: -.01em; margin-bottom: .6rem;
 }
-.service p { font-size: .97rem; margin: 0; }
+.service p { font-size: .93rem; margin: 0; }
 .service .who {
-  display: block; margin-top: .9rem; font-size: .88rem; color: var(--sage); font-weight: 600;
+  display: block; margin-top: auto; padding-top: 1.1rem; font-size: .84rem; color: var(--sage); font-weight: 600;
 }
+@media (max-width: 1100px) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .services { grid-template-columns: 1fr; } }
 
 /* Δια ζώσης / διαδικτυακά */
 .online {
@@ -738,7 +758,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
   }
   .step { padding-left: 62px; min-height: 42px; }
   .step::before { position: absolute; left: 0; top: 0; margin: 0; }
-  .services, .topics, .ways { grid-template-columns: 1fr; }
+  .topics, .ways { grid-template-columns: 1fr; }
   section { padding: 4rem 0; }
   .change-cap { margin-bottom: -1.5rem; }
   .wrap, .nav-in { padding: 0 1.4rem; }
@@ -806,7 +826,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
           <h1 class="intro-name" data-letters>Κατερίνα Λαζαρίδου</h1>
           <script>tvLetters(document.querySelector('.intro-name'));</script>
           <p class="intro-titles"><span>Κλινική Ψυχολόγος MSc, ΑΠΘ</span><span>Συστημική Ψυχοθεραπεύτρια</span></p>
-          <p class="intro-sub">Στη Θεσσαλονίκη και διαδικτυακά,<br>
+          <p class="intro-sub">Στη Θεσσαλονίκη ή διαδικτυακά,<br>
             <span class="sr-only">για ενήλικες, ζευγάρια και οικογένειες.</span>
             <span class="rotate-line" aria-hidden="true">για <span class="rotate"><span class="on">ενήλικες</span><span>ζευγάρια</span><span>οικογένειες</span></span></span>
           </p>
@@ -850,8 +870,8 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
           στον τομέα της ψυχολογίας και της ψυχοθεραπείας.</p>
 
           <p>Τα τελευταία χρόνια εργάζεται στη δομή παιδικής προστασίας Ελληνικό Παιδικό Χωριό
-          στο Φίλυρο, ενώ ταυτόχρονα παρέχει ψυχολογική υποστήριξη ιδιωτικά τόσο δια ζώσης όσο
-          και διαδικτυακά.</p>
+          στο Φίλυρο, ενώ ταυτόχρονα παρέχει ψυχολογική υποστήριξη ιδιωτικά δια ζώσης ή
+          διαδικτυακά.</p>
         </div>
 
         <ul class="creds">
@@ -978,35 +998,43 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
       </div>
       <div class="services">
         <article class="service">
+          <div class="service-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg>
+          </div>
           <h3>Ατομική ψυχοθεραπεία ενηλίκων</h3>
           <p>Ένας σταθερός χώρος για να δούμε τι σας δυσκολεύει, πώς έφτασε να γίνει έτσι
-          και τι μπορεί να αλλάξει. Δουλεύουμε με τον ρυθμό σας, χωρίς πίεση να πείτε
-          περισσότερα από όσα αντέχετε.</p>
+          και τι μπορεί να αλλάξει, με τον δικό σας ρυθμό.</p>
           <span class="who">Για ενήλικες κάθε ηλικίας</span>
         </article>
 
         <article class="service">
-          <h3>Παιδιά και έφηβοι</h3>
-          <p>Δουλειά με το παιδί ή τον έφηβο, πάντα σε συνεννόηση με τους γονείς. Συχνά
-          αυτό που φαίνεται ως «πρόβλημα συμπεριφοράς» είναι ο τρόπος που ένα παιδί
-          εκφράζει κάτι για το οποίο δεν έχει ακόμη λέξεις.</p>
-          <span class="who">Παιδιά σχολικής ηλικίας και έφηβοι</span>
+          <div class="service-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="6.5" cy="7" r="2.4"/><circle cx="17.5" cy="7" r="2.4"/><circle cx="12" cy="12" r="1.9"/><path d="M2.5 18.5c.4-3 2-4.8 4-4.8 1 0 1.9.4 2.6 1.1M21.5 18.5c-.4-3-2-4.8-4-4.8-1 0-1.9.4-2.6 1.1M8.6 20.5c.4-2.1 1.8-3.6 3.4-3.6s3 1.5 3.4 3.6"/></svg>
+          </div>
+          <h3>Οικογενειακή ψυχοθεραπεία</h3>
+          <p>Η οικογένεια μαζί, ως σύνολο. Δεν ψάχνουμε «τον υπεύθυνο», αλλά τα μοτίβα που
+          κρατούν τη δυσκολία και τι χρειάζεται να αλλάξει για όλους.</p>
+          <span class="who">Γονείς, παιδιά, έφηβοι και όσοι ζουν μαζί</span>
         </article>
 
         <article class="service">
+          <div class="service-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="2.7"/><circle cx="16" cy="9" r="2.7"/><path d="M3 20c.5-3.2 2.5-5.2 5-5.2 1.6 0 3 .8 4 2.2 1-1.4 2.4-2.2 4-2.2 2.5 0 4.5 2 5 5.2"/><path d="M12 3.7c-.5-.9-2-.7-2 .4 0 1 2 2.1 2 2.1s2-1.1 2-2.1c0-1.1-1.5-1.3-2-.4z"/></svg>
+          </div>
           <h3>Θεραπεία ζεύγους</h3>
           <p>Για ζευγάρια που βρίσκονται στην ίδια συζήτηση ξανά και ξανά. Δεν ψάχνουμε
-          ποιος έχει δίκιο, αλλά τι εξυπηρετεί ο καβγάς και τι προσπαθεί ο καθένας να πει
-          και δεν ακούγεται.</p>
-          <span class="who">Ζευγάρια, με ή χωρίς γάμο, σε κάθε φάση της σχέσης</span>
+          ποιος έχει δίκιο, αλλά τι προσπαθεί ο καθένας να πει και δεν ακούγεται.</p>
+          <span class="who">Ζευγάρια, σε κάθε φάση της σχέσης</span>
         </article>
 
         <article class="service">
-          <h3>Συμβουλευτική γονέων &amp; οικογένειας</h3>
-          <p>Όταν το ζητούμενο δεν είναι θεραπεία για το παιδί αλλά στήριξη για εσάς:
-          όρια, επικοινωνία, διαχείριση εντάσεων, αλλαγές στην οικογένεια όπως ο χωρισμός,
-          η αναδοχή ή η υιοθεσία.</p>
-          <span class="who">Γονείς, ζευγάρια γονέων, ευρύτερη οικογένεια</span>
+          <div class="service-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="8.5" cy="6" r="2.6"/><path d="M4 20v-5.2c0-2.4 2-4.3 4.5-4.3s4.5 1.9 4.5 4.3"/><circle cx="17.5" cy="11.2" r="1.9"/><path d="M14.6 20v-2.4c0-1.6 1.3-2.9 2.9-2.9s2.9 1.3 2.9 2.9V20M13 15.4l1.9.9"/></svg>
+          </div>
+          <h3>Συμβουλευτική γονέων</h3>
+          <p>Στήριξη για εσάς ως γονείς: όρια, επικοινωνία, εντάσεις στο σπίτι, αλλαγές όπως
+          ο χωρισμός, η αναδοχή ή η υιοθεσία.</p>
+          <span class="who">Γονείς και ζευγάρια γονέων</span>
         </article>
       </div>
 

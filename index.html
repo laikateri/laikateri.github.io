@@ -599,22 +599,44 @@ section { padding: 5.5rem 0; }
 /* ============================================================
    Δυσκολίες — ήσυχη λίστα, όχι κάρτες
    ============================================================ */
-.topics {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem;
+/* Ενδεικτικές δυσκολίες: άνθρωπος στο κέντρο, βελάκια προς τις λέξεις γύρω του.
+   Οι λέξεις είναι HTML πάνω στο ίδιο πλέγμα 1000×560 με το σχέδιο και μεγαλώνουν μαζί του (cqw) */
+.concerns { position: relative; max-width: 1000px; margin: 0 auto; aspect-ratio: 1000 / 560; container-type: inline-size; }
+.concerns-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.concerns-art .ring { fill: none; stroke: color-mix(in srgb, var(--sage) 45%, transparent); stroke-width: 1.5; }
+.concerns-art .disc { fill: var(--surface); }
+.concerns-art .fig { fill: none; stroke: var(--sage); stroke-width: 4; stroke-linecap: round; }
+.ar-line { fill: none; stroke: var(--sage); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.ar-head { fill: none; stroke: var(--sage); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.concerns-person { display: none; }
+.concerns-list { list-style: none; margin: 0; padding: 0; }
+.concerns-list li {
+  position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+  white-space: nowrap; font-size: 1.7cqw; font-weight: 600; color: var(--name-green);
+  padding: .65em 1.25em; border-radius: 999px; background: var(--surface);
+  border: 1.5px solid color-mix(in srgb, var(--sage) 45%, transparent);
+  box-shadow: 0 14px 30px -24px rgba(60, 86, 68, .55);
 }
-.topics li {
-  display: grid; grid-template-columns: 40px 1fr; gap: 0 1rem;
-  padding: 1.5rem 0; border-top: 1px solid color-mix(in srgb, var(--sage) 22%, transparent);
+/* Όταν φανεί η ενότητα, τα βελάκια «σχεδιάζονται» από τον άνθρωπο προς τα έξω και οι λέξεις έρχονται μετά */
+.js .concerns:not(.drawn) .ar-line { stroke-dashoffset: 1; }
+.js .concerns:not(.drawn) .ar-head, .js .concerns:not(.drawn) .concerns-list li { opacity: 0; }
+.js .concerns .ar-line { transition: stroke-dashoffset .7s cubic-bezier(.3,.6,.2,1) calc(var(--i) * 90ms + .2s); }
+.js .concerns .ar-head { transition: opacity .3s ease calc(var(--i) * 90ms + .8s); }
+.js .concerns .concerns-list li { transition: opacity .5s ease calc(var(--i) * 90ms + .75s); }
+@media (max-width: 820px) {
+  /* Στο κινητό: ο άνθρωπος πάνω και οι λέξεις από κάτω σε δύο στήλες */
+  .concerns { aspect-ratio: auto; container-type: normal; }
+  .concerns-art { display: none; }
+  .concerns-person {
+    display: grid; place-items: center; width: 88px; height: 88px; margin: 0 auto 1.6rem; border-radius: 50%;
+    color: var(--sage); background: var(--surface);
+    box-shadow: 0 0 0 6px var(--sage-band), 0 0 0 7.5px color-mix(in srgb, var(--sage) 45%, transparent);
+  }
+  .concerns-person svg { width: 46px; height: 46px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+  .concerns-list { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .concerns-list li { position: static; transform: none; white-space: normal; text-align: center;
+                      font-size: .92rem; padding: .7rem .8rem; border-radius: 16px; display: grid; place-items: center; }
 }
-.topics .ic {
-  width: 40px; height: 40px; border-radius: 50%;
-  display: grid; place-items: center; background: var(--surface);
-}
-.topics .ic svg { width: 20px; height: 20px; fill: none; stroke: var(--sage);
-                  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.topics h3 { font-size: 1.02rem; margin: .45rem 0 .3rem; }
-.topics p { font-size: .94rem; color: var(--ink-2); margin: 0; }
 
 /* ============================================================
    Επικοινωνία
@@ -771,7 +793,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
   }
   .step { padding-left: 62px; min-height: 42px; }
   .step::before { position: absolute; left: 0; top: 0; margin: 0; }
-  .topics, .ways { grid-template-columns: 1fr; }
+  .ways { grid-template-columns: 1fr; }
   section { padding: 4rem 0; }
   .change-cap { margin-bottom: -1.5rem; }
   .wrap, .nav-in { padding: 0 1.4rem; }
@@ -1093,54 +1115,42 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
   <section class="band-sage" id="difficulties">
     <div class="wrap">
       <div class="section-head">
-        <h2>Ας μιλήσουμε για όσα σας δυσκολεύουν</h2>
+        <h2>Ενδεικτικές δυσκολίες</h2>
         <p>Δεν χρειάζεται να ταιριάζετε ακριβώς σε κάποια από αυτές. Είναι απλώς
         αφορμές για να καταλάβετε αν αυτό που ζείτε χωράει σε μια συζήτηση.</p>
       </div>
-      <ul class="topics">
-        <li>
-          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6c0 2.2 1 3.4 1.8 4.5.6.8.9 1.4.9 2.3h6.6c0-.9.3-1.5.9-2.3C17 12.4 18 11.2 18 9a6 6 0 0 0-6-6z"/><path d="M9.7 19h4.6"/></svg></div>
-          <div>
-            <h3>Άγχος και πίεση</h3>
-            <p>Επίμονη ανησυχία, δυσκολία στον ύπνο, η αίσθηση ότι δεν προλαβαίνετε ή ότι δεν είστε αρκετοί.</p>
-          </div>
-        </li>
-        <li>
-          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="9" r="3.2"/><circle cx="15.5" cy="9" r="3.2"/><path d="M3.5 19.5c.6-3 2.5-4.6 5-4.6M20.5 19.5c-.6-3-2.5-4.6-5-4.6"/></svg></div>
-          <div>
-            <h3>Σχέσεις και ζευγάρι</h3>
-            <p>Επαναλαμβανόμενοι καβγάδες, απόσταση, αποφάσεις που μένουν ανοιχτές, εμπιστοσύνη που δοκιμάζεται.</p>
-          </div>
-        </li>
-        <li>
-          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l8-5.5 8 5.5v10"/><path d="M9.5 20v-5h5v5"/></svg></div>
-          <div>
-            <h3>Οικογένεια και γονεϊκότητα</h3>
-            <p>Εντάσεις στο σπίτι, όρια, χωρισμός, αναδοχή και υιοθεσία, αλλαγές στη σύνθεση της οικογένειας.</p>
-          </div>
-        </li>
-        <li>
-          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l8.5 4.3L12 12 3.5 7.8 12 3.5z"/><path d="M7 10v4.5c0 1.5 2.2 2.6 5 2.6s5-1.1 5-2.6V10"/></svg></div>
-          <div>
-            <h3>Παιδιά και εφηβεία</h3>
-            <p>Δυσκολίες στο σχολείο, συμπεριφορά που ανησυχεί, απομόνωση, ένταση στην επικοινωνία με τον έφηβο.</p>
-          </div>
-        </li>
-        <li>
-          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-8 6-8 9 0s6 4 9-4"/></svg></div>
-          <div>
-            <h3>Μεταβάσεις και απώλειες</h3>
-            <p>Πένθος, χωρισμός, μετακόμιση, αλλαγή δουλειάς — περίοδοι όπου τα παλιά δεδομένα δεν ισχύουν πια.</p>
-          </div>
-        </li>
-        <li>
-          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5l3 2"/></svg></div>
-          <div>
-            <h3>Η αίσθηση ότι κάτι δεν πάει καλά</h3>
-            <p>Χωρίς συγκεκριμένη αιτία. Κούραση, κενό, απώλεια ενδιαφέροντος για πράγματα που κάποτε μετρούσαν.</p>
-          </div>
-        </li>
-      </ul>
+      <!-- Ένας άνθρωπος στο κέντρο και γύρω του, με βελάκια, όσα μπορεί να τον απασχολούν -->
+      <div class="concerns">
+        <svg class="concerns-art" viewBox="0 0 1000 560" aria-hidden="true">
+          <g class="person">
+            <circle class="ring" cx="500" cy="280" r="86"/>
+            <circle class="disc" cx="500" cy="280" r="76"/>
+            <circle class="fig" cx="500" cy="254" r="20"/>
+            <path class="fig" d="M454 322c5-30 23-46 46-46s41 16 46 46"/>
+          </g>
+        <g style="--i:0"><path class="ar-line" pathLength="1" d="M600 280 L815 280"/><path class="ar-head" d="M806 285.9 L815 280 L806 274.1"/></g>
+        <g style="--i:1"><path class="ar-line" pathLength="1" d="M586.5 229.8 L720.7 151.7"/><path class="ar-head" d="M715.9 161.3 L720.7 151.7 L710 151.2"/></g>
+        <g style="--i:2"><path class="ar-line" pathLength="1" d="M500 180 L500 96.7"/><path class="ar-head" d="M505.9 105.7 L500 96.7 L494.1 105.7"/></g>
+        <g style="--i:3"><path class="ar-line" pathLength="1" d="M586.5 330.2 L718.1 406.8"/><path class="ar-head" d="M707.4 407.3 L718.1 406.8 L713.3 397.2"/></g>
+        <g style="--i:4"><path class="ar-line" pathLength="1" d="M400 280 L237.4 280"/><path class="ar-head" d="M246.4 274.1 L237.4 280 L246.4 285.9"/></g>
+        <g style="--i:5"><path class="ar-line" pathLength="1" d="M500 380 L500 463.3"/><path class="ar-head" d="M494.1 454.3 L500 463.3 L505.9 454.3"/></g>
+        <g style="--i:6"><path class="ar-line" pathLength="1" d="M413.5 229.8 L283 153.9"/><path class="ar-head" d="M293.7 153.4 L283 153.9 L287.8 163.5"/></g>
+        <g style="--i:7"><path class="ar-line" pathLength="1" d="M413.5 330.2 L281.6 406.9"/><path class="ar-head" d="M286.5 397.3 L281.6 406.9 L292.3 407.4"/></g>
+        </svg>
+        <div class="concerns-person" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg>
+        </div>
+        <ul class="concerns-list">
+        <li style="--x:87.00%;--y:50.00%;--i:0">Άγχος</li>
+        <li style="--x:76.16%;--y:22.85%;--i:1">Κατάθλιψη</li>
+        <li style="--x:50.00%;--y:11.61%;--i:2">Ψυχοσωματικά συμπτώματα</li>
+        <li style="--x:76.16%;--y:77.15%;--i:3">Ζητήματα σχέσεων</li>
+        <li style="--x:13.00%;--y:50.00%;--i:4">Πένθος &amp; απώλεια</li>
+        <li style="--x:50.00%;--y:88.39%;--i:5">Αυτοεικόνα &amp; αυτοεκτίμηση</li>
+        <li style="--x:23.84%;--y:22.85%;--i:6">Διαχείριση συναισθημάτων</li>
+        <li style="--x:23.84%;--y:77.15%;--i:7">Μεταβάσεις ζωής</li>
+        </ul>
+      </div>
     </div>
   </section>
   <!-- ============================ ΕΠΙΚΟΙΝΩΝΙΑ ============================ -->
@@ -1412,6 +1422,15 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
   });
 
   if (!('IntersectionObserver' in window)) return;
+
+  // Τα βελάκια των δυσκολιών σχεδιάζονται όταν η ενότητα έρθει στην οθόνη
+  var concerns = document.querySelector('.concerns');
+  if (concerns) {
+    if (reduce) concerns.classList.add('drawn');
+    else new IntersectionObserver(function (entries, obs) {
+      if (entries[0].isIntersecting) { concerns.classList.add('drawn'); obs.disconnect(); }
+    }, { threshold: .35 }).observe(concerns);
+  }
 
   // Η μπάρα του κινητού κρύβεται όταν η Επικοινωνία είναι ήδη στην οθόνη
   var quick = document.querySelector('.quick');

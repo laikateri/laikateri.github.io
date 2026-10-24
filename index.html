@@ -148,6 +148,8 @@
   --glow-2:     #EDF1EB;
   --wm-green:   #616A59;   /* τα χρώματα του λογότυπου, λίγο βαθύτερα για να διαβάζονται */
   --wm-tan:     #A27E5F;
+  --name-green: #4B5D45;   /* όπως στην κάρτα: όνομα πράσινο, τίτλοι μπεζ */
+  --title-tan:  #886B50;
 
   --serif: 'Literata', Georgia, 'Times New Roman', serif;
   --sans:  'Manrope', -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
@@ -182,6 +184,8 @@
   --glow-2:     #1F2722;
   --wm-green:   #8C9883;
   --wm-tan:     #B18D6E;
+  --name-green: #A3BA9A;
+  --title-tan:  #C9A887;
 }
 [data-theme="dark"] .visit-map iframe { filter: invert(.9) hue-rotate(180deg) saturate(.5) brightness(.95) !important; }
 [data-theme="dark"] .portrait { box-shadow: 0 22px 50px -28px rgba(0, 0, 0, .8); }
@@ -255,8 +259,11 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .nav-links a:hover { color: var(--sage); border-bottom-color: var(--sage); }
 .nav-cta {
-  display: inline-block; background: var(--sage); color: var(--on-sage) !important;
-  padding: .55rem 1.2rem; border-radius: 999px; font-size: .875rem; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center;
+  /* 2px πάνω: οπτικό κέντρο για τα ελληνικά της Manrope (μετρημένο στο μελάνι των γραμμάτων) */
+  height: 36px; line-height: 1; padding: 2px 1.2rem 0;
+  background: var(--sage); color: var(--on-sage) !important;
+  border-radius: 999px; font-size: .875rem; font-weight: 600;
   text-decoration: none; border: none !important;
   transition: background-color .2s;
 }
@@ -363,29 +370,31 @@ section { padding: 5.5rem 0; }
   src: url(./fonts/playfair-wordmark.woff) format('woff'); }
 /* Πρώτη σειρά: λογότυπο και όνομα στην ίδια ευθεία */
 .intro-head {
-  grid-column: 1 / -1; display: flex; align-items: center;
-  gap: clamp(2rem, 4.5vw, 4rem);
+  grid-column: 1 / -1; display: flex; align-items: center; justify-content: center;
+  gap: clamp(3rem, 8vw, 7.5rem); padding: 1rem 0 .5rem;
 }
-.intro-brand { flex: none; display: grid; justify-items: center; gap: .8rem; }
-.intro-logo { width: clamp(150px, 15vw, 190px); }
+.intro-brand { flex: none; display: grid; justify-items: center; gap: .7rem; }
+.intro-logo { width: clamp(170px, 17vw, 220px); }
 .intro-logo img { width: 100%; height: auto; }
 .wordmark {
   margin: 0; text-align: center; white-space: nowrap;
   font-family: 'Playfair Wordmark', 'Playfair Display', Georgia, serif; font-weight: 500;
-  font-size: clamp(.95rem, 1.25vw, 1.1rem); letter-spacing: .14em; text-transform: uppercase;
+  font-size: clamp(1.15rem, 1.95vw, 1.6rem); letter-spacing: .03em; text-transform: uppercase;
 }
 .wordmark .wm-a { color: var(--wm-green); }
 .wordmark .wm-b { color: var(--wm-tan); }
+/* Όνομα και τίτλοι στην ίδια γραμματοσειρά, χωρίς μεγάλη διαφορά μεγέθους, στοιχισμένα στο κέντρο */
+.intro-text { text-align: center; }
 .intro-name {
-  font-size: clamp(2.8rem, 6vw, 4.8rem); line-height: 1.04; letter-spacing: -.02em;
-  margin: 0 0 1rem;
+  font-family: var(--sans); font-weight: 500; color: var(--name-green);
+  font-size: clamp(2.2rem, 4.3vw, 3.6rem); line-height: 1.15; letter-spacing: -.01em;
+  margin: 0 0 .8rem; white-space: nowrap;
 }
 .intro-titles {
-  display: grid; gap: .15rem; margin: 0 0 1.7rem;
-  font-size: clamp(1.08rem, 1.6vw, 1.28rem); font-weight: 600; line-height: 1.4;
-  color: var(--sage-deep);
+  display: grid; gap: .25rem; margin: 0 0 1.8rem;
+  font-size: clamp(1.25rem, 2.25vw, 1.9rem); font-weight: 400; line-height: 1.3;
+  color: var(--title-tan);
 }
-.intro-titles span + span { color: var(--plum); }
 .intro-divider { grid-column: 1 / -1; height: 1px; background: var(--rule); }
 .about-text { align-self: start; }
 .intro .portrait { align-self: start; }
@@ -398,7 +407,7 @@ section { padding: 5.5rem 0; }
   animation-delay: calc(var(--i) * 38ms + .1s);
 }
 @keyframes letter-in { to { opacity: 1; transform: none; filter: none; } }
-.intro-sub { font-size: 1.14rem; max-width: 30rem; }
+.intro-sub { font-size: 1.14rem; max-width: 30rem; margin-left: auto; margin-right: auto; }
 
 /* Word Rotate: η λέξη στο τέλος της γραμμής αλλάζει ήρεμα, οπότε δεν σπρώχνει τίποτα */
 .rotate-line { white-space: nowrap; }
@@ -411,7 +420,7 @@ section { padding: 5.5rem 0; }
 .rotate > span.on { opacity: 1; transform: none; filter: none; }
 .rotate > span.off { transform: translateY(-70%); }
 
-.intro-actions { margin-top: 2.2rem; }
+.intro-actions { margin-top: 2rem; justify-content: center; }
 
 /* μετά το όνομα έρχονται απαλά οι τίτλοι, η γραμμή και το κουμπί */
 .js .intro-titles, .js .intro-sub, .js .intro-actions {
@@ -427,10 +436,10 @@ section { padding: 5.5rem 0; }
 @media (max-width: 900px) {
   .intro { padding: 2rem 0 4rem; }
   .intro-grid { grid-template-columns: 1fr; row-gap: 2rem; }
-  .intro-head { flex-direction: column; align-items: flex-start; gap: 1.6rem; }
-  .intro-brand { align-self: center; }
-  .intro-logo { width: 150px; }
-  .intro-name { font-size: clamp(2.5rem, 11vw, 3.4rem); }
+  .intro-head { flex-direction: column; gap: 1.8rem; padding: 0; }
+  .intro-logo { width: 160px; }
+  .intro-name { font-size: clamp(1.9rem, 8.6vw, 2.6rem); white-space: normal; }
+  .intro-titles { font-size: clamp(1.1rem, 4.8vw, 1.35rem); }
   .intro .portrait { max-width: 280px; }
 }
 
@@ -797,28 +806,36 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
       <div class="about-text">
         <h2 class="sr-only">Ποια είναι η Κατερίνα</h2>
         <div class="measure">
-          <p class="lead">Η Κατερίνα Λαζαρίδου είναι κλινική ψυχολόγος και εκπαιδευμένη στη
-          συστημική ψυχοθεραπεία. Ζει και εργάζεται στη Θεσσαλονίκη.</p>
+          <p class="lead">Η Κατερίνα Λαζαρίδου είναι ψυχολόγος, συστημική ψυχοθεραπεύτρια και
+          κάτοχος άδειας ασκήσεως επαγγέλματος.</p>
 
-          <p>Στη δουλειά της την απασχολεί λιγότερο το τι «έχει» κάποιος και περισσότερο
-          το πώς ζει: μέσα σε ποιες σχέσεις, ποιες υποχρεώσεις και ποιες ιστορίες που
-          κουβαλάει από την οικογένειά του. Οι δυσκολίες σπάνια ανήκουν σε ένα μόνο άτομο —
-          συνήθως έχουν να κάνουν με το πώς συνδεόμαστε με τους γύρω μας.</p>
+          <p>Έπειτα από την ολοκλήρωση των προπτυχιακών σπουδών της στο τμήμα Ψυχολογίας του
+          Αριστοτελείου Πανεπιστημίου Θεσσαλονίκης, πραγματοποίησε πρακτική άσκηση στο
+          Πανεπιστήμιο του Birmingham με εστίαση στην έρευνα της αυτοκτονικότητας και σε
+          εφαρμογές στην κλινική πράξη. Στη συνέχεια, ολοκλήρωσε τις μεταπτυχιακές της σπουδές
+          στην Κλινική Ψυχολογία του Αριστοτελείου Πανεπιστημίου Θεσσαλονίκης, λαμβάνοντας τον
+          τίτλο MSc Κλινικής Ψυχολογίας και Νευροψυχολογίας.</p>
 
-          <p>Τα τελευταία χρόνια εργάζεται με παιδιά και εφήβους στο Ελληνικό Παιδικό Χωριό,
-          όπου στηρίζει και οικογένειες στη διαδικασία της αναδοχής και της υιοθεσίας.
-          Παράλληλα δουλεύει με ενήλικες και ζευγάρια.</p>
+          <p>Παράλληλα, ειδικεύτηκε στη Συστημική Ψυχοθεραπεία και Συμβουλευτική, παρακολουθώντας
+          το τετραετές εκπαιδευτικό πρόγραμμα στο Κέντρο Συστημικής Μελέτης και Θεραπείας
+          (Κε.Σ.Με.Θ), ενώ διατελεί και ενεργό μέλος της Συστημικής Εταιρείας Βορείου Ελλάδος.</p>
 
-          <p>Έχει περάσει από πλαίσια ψυχικής υγείας που τη δίδαξαν πολλά — το Ψυχιατρικό
-          Νοσοκομείο Θεσσαλονίκης, το Κέντρο Ψυχικής Υγείας Δυτικού Τομέα, το Εργαστήριο
-          Εφαρμοσμένης Ψυχολογίας του ΑΠΘ — και έχει συμμετάσχει σε έρευνα για την ψυχική
-          υγεία των νέων στο University of Birmingham.</p>
+          <p>Η Κατερίνα διαθέτει επαγγελματική εμπειρία από ποικίλα κλινικά πλαίσια, όπως δομές
+          του Ψυχιατρικού Νοσοκομείου Θεσσαλονίκης, Κέντρα Ψυχικής Υγείας και Ψυχιατρικές Κλινικές
+          Γενικών Νοσοκομείων. Ταυτόχρονα, παρακολουθεί συστηματικά επιμορφωτικά σεμινάρια και
+          προγράμματα, με στόχο τη συνεχή εξέλιξη και την ενίσχυση των γνώσεων και δεξιοτήτων της
+          στον τομέα της ψυχολογίας και της ψυχοθεραπείας.</p>
+
+          <p>Τα τελευταία χρόνια εργάζεται στη δομή παιδικής προστασίας Ελληνικό Παιδικό Χωριό
+          στο Φίλυρο, ενώ ταυτόχρονα παρέχει ψυχολογική υποστήριξη ιδιωτικά τόσο δια ζώσης όσο
+          και διαδικτυακά.</p>
         </div>
 
         <ul class="creds">
-          <li><b>Μεταπτυχιακό Κλινικής Ψυχολογίας &amp; Νευροψυχολογίας</b>, Τμήμα Ψυχολογίας, ΑΠΘ</li>
+          <li><b>MSc Κλινικής Ψυχολογίας &amp; Νευροψυχολογίας</b>, ΑΠΘ</li>
           <li><b>Πτυχίο Ψυχολογίας</b>, ΑΠΘ — με άδεια ασκήσεως επαγγέλματος</li>
-          <li><b>Εκπαίδευση στη Συστημική Ψυχοθεραπεία</b>, Κέντρο Συστημικής Μελέτης και Θεραπείας</li>
+          <li><b>Τετραετής εκπαίδευση στη Συστημική Ψυχοθεραπεία και Συμβουλευτική</b>, Κε.Σ.Με.Θ</li>
+          <li><b>Μέλος</b> της Συστημικής Εταιρείας Βορείου Ελλάδος</li>
         </ul>
 
         <div class="btn-row">

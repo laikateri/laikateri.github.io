@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Κατερίνα Λαζαρίδου — Ψυχολόγος, Συστημική Ψυχοθεραπεύτρια | Θεσσαλονίκη</title>
-<meta name="description" content="Κατερίνα Λαζαρίδου, ψυχολόγος και συστημική ψυχοθεραπεύτρια στη Θεσσαλονίκη. Ατομική ψυχοθεραπεία ενηλίκων, παιδιά και έφηβοι, θεραπεία ζεύγους, συμβουλευτική γονέων. Δια ζώσης ή διαδικτυακά.">
+<title>Κατερίνα Λαζαρίδου – Κλινική Ψυχολόγος – Συστημική Ψυχοθεραπεύτρια</title>
+<meta name="description" content="Κατερίνα Λαζαρίδου, κλινική ψυχολόγος και συστημική ψυχοθεραπεύτρια στη Θεσσαλονίκη. Ατομική ψυχοθεραπεία ενηλίκων, παιδιά και έφηβοι, θεραπεία ζεύγους, συμβουλευτική γονέων. Δια ζώσης ή διαδικτυακά.">
 <meta name="author" content="Κατερίνα Λαζαρίδου">
 
 <link rel="icon" href="./favicon.ico" sizes="32x32">
@@ -21,9 +21,9 @@
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="el_GR">
 <meta property="og:url" content="https://therapy-voices.com/">
-<meta property="og:site_name" content="Κατερίνα Λαζαρίδου">
-<meta property="og:title" content="Κατερίνα Λαζαρίδου — Ψυχολόγος, Συστημική Ψυχοθεραπεύτρια">
-<meta property="og:description" content="Ψυχολόγος και συστημική ψυχοθεραπεύτρια στη Θεσσαλονίκη. Ενήλικες, παιδιά και έφηβοι, ζευγάρια, γονείς.">
+<meta property="og:site_name" content="Therapy Voices">
+<meta property="og:title" content="Κατερίνα Λαζαρίδου – Κλινική Ψυχολόγος – Συστημική Ψυχοθεραπεύτρια">
+<meta property="og:description" content="Κλινική ψυχολόγος και συστημική ψυχοθεραπεύτρια στη Θεσσαλονίκη. Ενήλικες, παιδιά και έφηβοι, ζευγάρια, γονείς.">
 <meta property="og:image" content="https://therapy-voices.com/katerina.jpg">
 <meta property="og:image:alt" content="Κατερίνα Λαζαρίδου">
 <meta name="twitter:card" content="summary">
@@ -59,7 +59,8 @@
   "@context": "https://schema.org",
   "@type": "Psychologist",
   "name": "Κατερίνα Λαζαρίδου",
-  "description": "Ψυχολόγος και συστημική ψυχοθεραπεύτρια στη Θεσσαλονίκη.",
+  "description": "Κλινική ψυχολόγος και συστημική ψυχοθεραπεύτρια στη Θεσσαλονίκη.",
+  "alternateName": "Therapy Voices",
   "areaServed": "Θεσσαλονίκη",
   "address": {
     "@type": "PostalAddress",
@@ -74,9 +75,18 @@
   "telephone": "+306978721941",
   "url": "https://therapy-voices.com/",
   "image": "https://therapy-voices.com/katerina.jpg",
-  "logo": "https://therapy-voices.com/img/logo.png",
+  "logo": "https://therapy-voices.com/img/logo-2.png",
   "sameAs": ["https://www.instagram.com/therapy.voices/"],
   "knowsLanguage": ["el", "en"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Therapy Voices",
+  "alternateName": ["therapy.voices", "Κατερίνα Λαζαρίδου"],
+  "url": "https://therapy-voices.com/"
 }
 </script>
 <script>
@@ -228,6 +238,12 @@ img { max-width: 100%; height: auto; display: block; }
   color: var(--ink); white-space: nowrap;
 }
 .nav-brand img { width: 34px; height: 34px; flex: none; }
+.nav-brand .brand-role {
+  font-family: var(--sans); font-size: .8rem; font-weight: 600; letter-spacing: .01em;
+  color: var(--sage); padding-left: .65rem; margin-left: .05rem;
+  border-left: 1px solid var(--rule);
+}
+@media (max-width: 1180px) { .nav-brand .brand-role { display: none; } }
 .nav-links {
   grid-column: 2; justify-self: end;
   display: flex; align-items: center; gap: 1.45rem;
@@ -387,18 +403,6 @@ section { padding: 5.5rem 0; }
 .rotate > span.on { opacity: 1; transform: none; filter: none; }
 .rotate > span.off { transform: translateY(-70%); }
 
-/* Highlighter: υπογράμμιση με το χέρι, που σχεδιάζεται όταν φανεί η φράση */
-.mark {
-  --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C 40 4 78 12 118 7 S 178 4 197 8' fill='none' stroke='%237A5560' stroke-width='3.2' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E");
-  background: var(--stroke) left bottom / 0% .42em no-repeat;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  padding-bottom: .12em; color: var(--ink);
-  transition: background-size 1.1s cubic-bezier(.6,.05,.35,1) .2s;
-}
-.mark.drawn { background-size: 100% .42em; }
-[data-theme="dark"] .mark {
-  --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C 40 4 78 12 118 7 S 178 4 197 8' fill='none' stroke='%23D4A5B1' stroke-width='3.2' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E");
-}
 .intro-actions { margin-top: 2.2rem; }
 
 /* Ο τίτλος ανεβαίνει λέξη-λέξη: η μία στιγμή κίνησης κατά το άνοιγμα */
@@ -419,24 +423,19 @@ section { padding: 5.5rem 0; }
 .js .scroll-cue { animation-delay: 1.8s; }
 @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-/* Βελάκι κύλισης: κυματιστή γραμμή που ξανασχεδιάζεται */
+/* Βελάκι κύλισης: λεπτό βέλος σε πράσινο κύκλο, με ήρεμη κίνηση */
 .scroll-cue {
-  position: absolute; left: 50%; bottom: 1.6rem; width: 44px; height: 76px;
-  margin-left: -22px; display: grid; place-items: center; color: var(--plum);
+  position: absolute; left: 50%; bottom: 1.8rem; width: 46px; height: 46px; margin-left: -23px;
+  display: grid; place-items: center; border-radius: 50%; color: var(--sage);
+  border: 1.5px solid color-mix(in srgb, var(--sage) 50%, transparent);
+  background: color-mix(in srgb, var(--paper) 75%, transparent);
+  transition: background-color .25s, border-color .25s, color .25s;
 }
-.scroll-cue svg { width: 30px; height: 56px; fill: none; stroke: currentColor;
-                  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-.scroll-cue .cue-line { stroke-dasharray: 1; animation: cue-draw 2.8s cubic-bezier(.6,0,.3,1) infinite; }
-.scroll-cue .cue-head { animation: cue-head 2.8s cubic-bezier(.6,0,.3,1) infinite; }
-.scroll-cue:hover { color: var(--sage); }
-@keyframes cue-draw {
-  0% { stroke-dashoffset: 1; } 55% { stroke-dashoffset: 0; }
-  80% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; }
-}
-@keyframes cue-head {
-  0%, 45% { opacity: 0; transform: translateY(-6px); }
-  60% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(4px); }
-}
+.scroll-cue svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8;
+                  stroke-linecap: round; stroke-linejoin: round; animation: cue-bob 2.4s ease-in-out infinite; }
+.scroll-cue:hover { background: var(--sage); border-color: var(--sage); color: var(--on-sage); }
+@keyframes cue-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+
 
 @media (max-width: 900px) {
   .intro { min-height: auto; padding: 0 0 6rem; align-items: start; }
@@ -459,6 +458,9 @@ section { padding: 5.5rem 0; }
   text-align: center; font-family: var(--serif); font-style: italic;
   font-size: .95rem; color: var(--ink-3); margin-top: 1.2rem;
 }
+.change-cap a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule);
+                text-underline-offset: .22em; transition: color .2s, text-decoration-color .2s; }
+.change-cap a:hover { color: var(--sage); text-decoration-color: currentColor; }
 /* ============================================================
    Υπηρεσίες — τέσσερις ισότιμες, όχι σειρά
    ============================================================ */
@@ -737,7 +739,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
   .js .intro-title .w > span, .js .intro-sub, .js .intro-actions, .js .scroll-cue {
     animation: none; transform: none; opacity: 1;
   }
-  .scroll-cue .cue-line, .scroll-cue .cue-head { animation: none; stroke-dashoffset: 0; opacity: 1; }
+  .scroll-cue svg { animation: none; }
   .js [data-letters] .l { animation: none; opacity: 1; transform: none; filter: none; }
   /* χωρίς κίνηση: όλη η λίστα γραμμένη, αντί για λέξη που αλλάζει */
   .rotate-line { display: none; }
@@ -752,9 +754,10 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
 
 <nav class="nav" aria-label="Κύρια πλοήγηση">
   <div class="nav-in">
-    <a href="#top" class="nav-brand" aria-label="Κατερίνα Λαζαρίδου, αρχή σελίδας">
+    <a href="#top" class="nav-brand" aria-label="Κατερίνα Λαζαρίδου Κλινική Ψυχολόγος, αρχή σελίδας">
       <img src="./img/mark.png" alt="" width="72" height="72">
-      <span>Κατερίνα Λαζαρίδου</span>
+      <span class="brand-name">Κατερίνα Λαζαρίδου</span>
+      <span class="brand-role">Κλινική Ψυχολόγος</span>
     </a>
     <ul class="nav-links">
       <li><a href="#about">Ποια είμαι</a></li>
@@ -776,7 +779,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
   <section class="intro" id="top">
     <div class="wrap intro-in">
       <div class="intro-text">
-      <p class="intro-who"><span class="intro-name" data-letters>Κατερίνα Λαζαρίδου</span><br>Ψυχολόγος, συστημική ψυχοθεραπεύτρια</p>
+      <p class="intro-who"><span class="intro-name" data-letters>Κατερίνα Λαζαρίδου</span><br>Κλινική ψυχολόγος, συστημική ψυχοθεραπεύτρια</p>
       <script>tvLetters(document.querySelector('.intro-name'));</script>
       <h1 class="intro-title">Ψυχοθεραπεία που κοιτάζει τις σχέσεις, όχι μόνο το άτομο</h1>
       <script>
@@ -800,17 +803,14 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
       </div>
       </div>
       <picture class="intro-logo">
-        <source srcset="./img/logo-420.webp 420w, ./img/logo.webp 640w"
+        <source srcset="./img/logo-2-420.webp 420w, ./img/logo-2.webp 640w"
                 sizes="(max-width: 900px) min(210px, 56vw), clamp(240px, 27vw, 370px)" type="image/webp">
-        <img src="./img/logo.png" alt="Λογότυπο therapy voices: δύο άνθρωποι που μιλούν, με πεταλούδες και νότες ανάμεσά τους"
-             width="640" height="685" fetchpriority="high">
+        <img src="./img/logo-2.png" alt="Λογότυπο Therapy Voices: δύο άνθρωποι που μιλούν, με πεταλούδες ανάμεσά τους"
+             width="640" height="581" fetchpriority="high">
       </picture>
     </div>
     <a class="scroll-cue" href="#about" aria-label="Συνέχεια: Ποια είμαι">
-      <svg viewBox="0 0 40 72" aria-hidden="true">
-        <path class="cue-line" pathLength="1" d="M 20 4 C 6 16 34 26 20 38 C 8 48 28 54 20 66"/>
-        <path class="cue-head" d="M 12 58 L 20 67 L 28 58"/>
-      </svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5"/></svg>
     </a>
   </section>
 
@@ -822,7 +822,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
       </div>
       <div>
         <h2 class="about-name" data-letters>Κατερίνα Λαζαρίδου</h2>
-        <p class="role">Ψυχολόγος και συστημική ψυχοθεραπεύτρια στη Θεσσαλονίκη</p>
+        <p class="role">Κλινική ψυχολόγος και συστημική ψυχοθεραπεύτρια στη Θεσσαλονίκη</p>
 
         <div class="measure">
           <p class="lead">Είμαι ψυχολόγος και εκπαιδευμένη στη συστημική ψυχοθεραπεία.
@@ -929,7 +929,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
     <text class="words w3"><textPath href="#p3" startOffset="12%">ΓΡΑΜΜΙΚΑ</textPath></text>
   </g>
 </svg>
-      <p class="change-cap">από το therapy.voices</p>
+      <p class="change-cap"><a href="https://www.instagram.com/therapy.voices/" target="_blank" rel="noopener">από το therapy.voices</a></p>
     </div>
   </section>
 
@@ -940,8 +940,8 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
         <h2>Τι σημαίνει συστημική ψυχοθεραπεία</h2>
       </div>
       <div class="measure">
-        <p>Η συστημική προσέγγιση ξεκινά από μια απλή παραδοχή: <span class="mark">κανείς δεν
-        δυσκολεύεται στο κενό</span>. Ό,τι ζούμε παίρνει νόημα μέσα στις σχέσεις μας — την οικογένεια,
+        <p>Η συστημική προσέγγιση ξεκινά από μια απλή παραδοχή: κανείς δεν
+        δυσκολεύεται στο κενό. Ό,τι ζούμε παίρνει νόημα μέσα στις σχέσεις μας — την οικογένεια,
         τον σύντροφο, τη δουλειά, την εποχή που μεγαλώσαμε.</p>
 
         <p>Αυτό αλλάζει το ερώτημα. Αντί για «τι φταίει σε εσένα», κοιτάμε πώς λειτουργεί
@@ -1189,11 +1189,11 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
   <div class="wrap foot-in">
     <div class="foot-brand">
       <picture>
-        <source srcset="./img/logo-footer.webp" type="image/webp">
-        <img src="./img/logo-footer.png" alt="therapy voices" width="176" height="188" loading="lazy" decoding="async">
+        <source srcset="./img/logo-footer-2.webp" type="image/webp">
+        <img src="./img/logo-footer-2.png" alt="Therapy Voices" width="176" height="160" loading="lazy" decoding="async">
       </picture>
       <div>
-        <div class="foot-name">Κατερίνα Λαζαρίδου — Ψυχολόγος, Συστημική Ψυχοθεραπεύτρια</div>
+        <div class="foot-name">Κατερίνα Λαζαρίδου — Κλινική Ψυχολόγος, Συστημική Ψυχοθεραπεύτρια · Therapy Voices</div>
         <div><a href="#office">Βασιλέως Ηρακλείου 14, Θεσσαλονίκη</a> · <a href="tel:+306978721941">+30 697 872 1941</a> · <a href="mailto:laikateri@gmail.com">laikateri@gmail.com</a></div>
       </div>
     </div>
@@ -1296,20 +1296,6 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
       rotWords[wi].classList.add('on');
     }, 2600);
   }
-
-  // ---- Highlighter: η υπογράμμιση σχεδιάζεται μία φορά, όταν φανεί ----
-  var marks = document.querySelectorAll('.mark');
-  if (reduce || !('IntersectionObserver' in window)) {
-    marks.forEach(function (m) { m.classList.add('drawn'); });
-  } else {
-    var markIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('drawn'); markIO.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -25% 0px' });
-    marks.forEach(function (m) { markIO.observe(m); });
-  }
-
 
   // Το πορτρέτο γέρνει ελαφρά προς τον κέρσορα
   var portrait = document.querySelector('.portrait');

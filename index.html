@@ -30,20 +30,8 @@
 
 <!-- Γραμματοσειρές από το ίδιο το site: καμία επαφή με τρίτους κατά τη φόρτωση -->
 <style>
-/* Γραμματοσειρές μέσα στη σελίδα (όχι ξεχωριστό αρχείο): ένα αίτημα λιγότερο πριν ζωγραφιστεί.
-   Literata και Manrope, SIL Open Font License, μόνο ελληνικά και λατινικά */
-@font-face { font-family: 'Literata'; font-style: italic; font-weight: 400; font-display: swap;
-  src: url(./fonts/literata-italic-greek.woff2) format('woff2');
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
-@font-face { font-family: 'Literata'; font-style: italic; font-weight: 400; font-display: swap;
-  src: url(./fonts/literata-italic-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Literata'; font-style: normal; font-weight: 400 600; font-display: swap;
-  src: url(./fonts/literata-normal-greek.woff2) format('woff2');
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
-@font-face { font-family: 'Literata'; font-style: normal; font-weight: 400 600; font-display: swap;
-  src: url(./fonts/literata-normal-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Μία μοντέρνα γραμματοσειρά σε όλο το site: Manrope (SIL Open Font License), ελληνικά και
+   λατινικά, μέσα στη σελίδα ώστε να μη χρειάζεται ξεχωριστό αίτημα πριν ζωγραφιστεί */
 @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 700; font-display: swap;
   src: url(./fonts/manrope-normal-greek.woff2) format('woff2');
   unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
@@ -51,7 +39,6 @@
   src: url(./fonts/manrope-normal-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 </style>
-<link rel="preload" href="./fonts/literata-normal-greek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/manrope-normal-greek.woff2" as="font" type="font/woff2" crossorigin>
 
 <script type="application/ld+json">
@@ -151,7 +138,7 @@
   --name-green: #4B5D45;   /* όπως στην κάρτα: όνομα πράσινο, τίτλοι μπεζ */
   --title-tan:  #886B50;
 
-  --serif: 'Literata', Georgia, 'Times New Roman', serif;
+  --serif: var(--sans);   /* παλιό όνομα· όλο το site είναι πλέον σε Manrope */
   --sans:  'Manrope', -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
            'Segoe UI', system-ui, Arial, sans-serif;
   --nav-h: 64px;
@@ -242,7 +229,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .nav-brand {
   display: flex; align-items: center; gap: .6rem; text-decoration: none;
-  font-family: var(--serif); font-size: 1.04rem; font-weight: 500;
+  font-family: var(--sans); font-size: 1rem; font-weight: 600;
   color: var(--ink); white-space: nowrap;
 }
 .nav-brand img { width: 34px; height: 34px; flex: none; }
@@ -284,13 +271,10 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 /* ============================================================
-   Τυπογραφία — Literata για τίτλους, Manrope για κείμενο
+   Τυπογραφία — Manrope παντού: τίτλοι πιο έντονοι, κείμενο κανονικό
    ============================================================ */
 h1, h2, h3 { color: var(--ink); text-wrap: balance; }
-h1, h2 {
-  font-family: var(--serif); font-weight: 500; letter-spacing: -.012em;
-  font-optical-sizing: auto;
-}
+h1, h2 { font-family: var(--sans); font-weight: 600; letter-spacing: -.02em; }
 h1 { font-size: clamp(2.4rem, 5.2vw, 3.4rem); line-height: 1.08; margin: 0 0 .7rem; }
 h2 { font-size: clamp(1.75rem, 3.3vw, 2.3rem); line-height: 1.18; margin: 0 0 .5rem; }
 h3 { font-size: 1.12rem; line-height: 1.35; margin: 0 0 .4rem; font-weight: 700; letter-spacing: -.01em; }
@@ -370,9 +354,12 @@ section { padding: 5.5rem 0; }
   src: url(./fonts/playfair-wordmark.woff) format('woff'); }
 /* Πρώτη σειρά: λογότυπο και όνομα στην ίδια ευθεία */
 .intro-head {
-  grid-column: 1 / -1; display: flex; align-items: center; justify-content: center;
+  /* η κορυφή του λογότυπου στην ίδια ευθεία με την κορυφή του «Κατερίνα Λαζαρίδου» */
+  grid-column: 1 / -1; display: flex; align-items: flex-start; justify-content: center;
   gap: clamp(3rem, 8vw, 7.5rem); padding: 1rem 0 .5rem;
 }
+/* 0.237 × μέγεθος ονόματος = πόσο κάτω από την κορυφή της γραμμής αρχίζουν τα κεφαλαία της Manrope */
+.intro-head .intro-brand { margin-top: calc(clamp(2.2rem, 4.3vw, 3.6rem) * .237); }
 .intro-brand { flex: none; display: grid; justify-items: center; gap: .7rem; }
 .intro-logo { width: clamp(170px, 17vw, 220px); }
 .intro-logo img { width: 100%; height: auto; }
@@ -395,7 +382,20 @@ section { padding: 5.5rem 0; }
   font-size: clamp(1.25rem, 2.25vw, 1.9rem); font-weight: 400; line-height: 1.3;
   color: var(--title-tan);
 }
-.intro-divider { grid-column: 1 / -1; height: 1px; background: var(--rule); }
+.intro-divider { grid-column: 1 / -1; height: 1px; background: var(--rule); position: relative; }
+
+/* Βελάκι: λεπτό βέλος σε πράσινο κύκλο, πάνω στη γραμμή που χωρίζει τις δύο σειρές */
+.scroll-cue {
+  position: absolute; left: 50%; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px;
+  display: grid; place-items: center; border-radius: 50%; color: var(--sage);
+  border: 1.5px solid color-mix(in srgb, var(--sage) 55%, transparent);
+  background: var(--paper);
+  transition: background-color .25s, border-color .25s, color .25s;
+}
+.scroll-cue svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8;
+                  stroke-linecap: round; stroke-linejoin: round; animation: cue-bob 2.4s ease-in-out infinite; }
+.scroll-cue:hover { background: var(--sage); border-color: var(--sage); color: var(--on-sage); }
+@keyframes cue-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
 .about-text { align-self: start; }
 .intro .portrait { align-self: start; }
 
@@ -413,7 +413,7 @@ section { padding: 5.5rem 0; }
 .rotate-line { white-space: nowrap; }
 .rotate { display: inline-grid; vertical-align: bottom; overflow: hidden; padding: 0 .1em .12em; margin: 0 -.1em -.12em; }
 .rotate > span {
-  grid-area: 1 / 1; font-family: var(--serif); font-style: italic; color: var(--plum);
+  grid-area: 1 / 1; font-weight: 600; color: var(--plum);
   opacity: 0; transform: translateY(70%); filter: blur(4px);
   transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1), filter .55s ease;
 }
@@ -436,7 +436,8 @@ section { padding: 5.5rem 0; }
 @media (max-width: 900px) {
   .intro { padding: 2rem 0 4rem; }
   .intro-grid { grid-template-columns: 1fr; row-gap: 2rem; }
-  .intro-head { flex-direction: column; gap: 1.8rem; padding: 0; }
+  .intro-head { flex-direction: column; align-items: center; gap: 1.8rem; padding: 0; }
+  .intro-head .intro-brand { margin-top: 0; }
   .intro-logo { width: 160px; }
   .intro-name { font-size: clamp(1.9rem, 8.6vw, 2.6rem); white-space: normal; }
   .intro-titles { font-size: clamp(1.1rem, 4.8vw, 1.35rem); }
@@ -452,7 +453,7 @@ section { padding: 5.5rem 0; }
 .change-art > g[stroke] { stroke: var(--plum); }
 .change-art > g[font-family] { fill: var(--sage); }
 .change-cap {
-  text-align: center; font-family: var(--serif); font-style: italic;
+  text-align: center; font-weight: 500;
   font-size: .95rem; color: var(--ink-3); margin-top: 1.2rem;
 }
 .change-cap a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule);
@@ -464,7 +465,7 @@ section { padding: 5.5rem 0; }
 .services { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
 .service { padding: 1.8rem 0 2rem; border-top: 1px solid var(--rule); }
 .service h3 {
-  font-family: var(--serif); font-weight: 500; font-size: 1.32rem;
+  font-family: var(--sans); font-weight: 600; font-size: 1.22rem;
   letter-spacing: -.01em; margin-bottom: .6rem;
 }
 .service p { font-size: .97rem; margin: 0; }
@@ -506,7 +507,7 @@ section { padding: 5.5rem 0; }
   content: counter(s); display: grid; place-items: center; position: relative;
   width: 42px; height: 42px; border-radius: 50%;
   background: var(--sage); color: var(--on-sage); box-shadow: 0 0 0 6px var(--paper);
-  font-family: var(--serif); font-size: 1.1rem; font-weight: 500; margin-bottom: 1.1rem;
+  font-family: var(--sans); font-size: 1.05rem; font-weight: 600; margin-bottom: 1.1rem;
 }
 .step h3 { font-size: 1.04rem; }
 .step p { font-size: .95rem; margin: 0; }
@@ -632,7 +633,7 @@ html.cursor-down .cursor-ring { border-color: var(--sage-deep); }
 }
 .visit-info { padding: 2rem 1.9rem; }
 .visit-info .way-ic { margin: 0 0 1rem; }
-.visit-info h3 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; margin-bottom: .5rem; }
+.visit-info h3 { font-family: var(--sans); font-weight: 600; font-size: 1.25rem; margin-bottom: .5rem; }
 .visit-info address { font-style: normal; color: var(--ink); font-weight: 600; margin-bottom: .9rem; }
 .visit-info p { font-size: .94rem; }
 .visit-info .btn-row { margin-top: 1.4rem; gap: .6rem; }
@@ -735,6 +736,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
     animation: none; transform: none; opacity: 1;
   }
   .js [data-letters] .l { animation: none; opacity: 1; transform: none; filter: none; }
+  .scroll-cue svg { animation: none; }
   /* χωρίς κίνηση: όλη η λίστα γραμμένη, αντί για λέξη που αλλάζει */
   .rotate-line { display: none; }
   .intro-sub .sr-only { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
@@ -797,7 +799,11 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
         </div>
       </div>
 
-      <div class="intro-divider" id="about" aria-hidden="true"></div>
+      <div class="intro-divider" id="about">
+        <a class="scroll-cue" href="#about" aria-label="Συνέχεια: ποια είναι η Κατερίνα">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5"/></svg>
+        </a>
+      </div>
 
       <div class="portrait">
         <img src="./img/katerina.jpg" alt="Κατερίνα Λαζαρίδου" width="680" height="850" loading="lazy" decoding="async">
@@ -837,13 +843,6 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
           <li><b>Τετραετής εκπαίδευση στη Συστημική Ψυχοθεραπεία και Συμβουλευτική</b>, Κε.Σ.Με.Θ</li>
           <li><b>Μέλος</b> της Συστημικής Εταιρείας Βορείου Ελλάδος</li>
         </ul>
-
-        <div class="btn-row">
-          <a href="./CV_Aikaterini_Lazaridou.pdf" class="btn btn-ghost" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><g class="arrow"><path d="M12 3.5v12"/><path d="M7.5 11.5L12 16l4.5-4.5"/></g><path d="M4.5 19.5h15"/></svg>
-            Αναλυτικό βιογραφικό
-          </a>
-        </div>
       </div>
     </div>
   </section>

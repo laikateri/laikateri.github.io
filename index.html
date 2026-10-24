@@ -1323,7 +1323,15 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
     });
   }
 
-  // Οι σύνδεσμοι του μενού πηγαίνουν στην ενότητα χωρίς να γράφουν #about κτλ. στη διεύθυνση
+  // Κάθε ενότητα έχει δική της διεύθυνση χωρίς # (therapy-voices.com/about κτλ.).
+  // Το 404.html στέλνει όποιον ανοίξει απευθείας /about εδώ ως /?s=about.
+  var SECTIONS = ['about', 'approach', 'services', 'start', 'difficulties', 'contact', 'office'];
+  var pathFor = function (id) { return SECTIONS.indexOf(id) > -1 ? '/' + id : '/'; };
+  var goTo = function (target, smooth) {
+    target.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'instant' });
+    if (!target.hasAttribute('tabindex') && !target.matches('a, button, input, textarea, select')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  };
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -1331,18 +1339,26 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
     var target = id && document.getElementById(id);
     if (!target) return;
     e.preventDefault();
-    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-    if (!target.hasAttribute('tabindex') && !target.matches('a, button, input, textarea, select')) target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
+    goTo(target, true);
+    if (history.pushState && location.pathname !== pathFor(id)) history.pushState({ s: id }, '', pathFor(id));
   });
-  // αν κάποιος ανοίξει παλιό σύνδεσμο με #, η σελίδα πάει εκεί και η διεύθυνση καθαρίζει
-  if (location.hash && history.replaceState) {
+  // Πίσω/μπροστά στον browser: πάμε στην ενότητα της διεύθυνσης
+  addEventListener('popstate', function () {
+    var id = location.pathname.slice(1);
+    var t = SECTIONS.indexOf(id) > -1 ? document.getElementById(id) : null;
+    if (t) goTo(t, true); else window.scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' });
+  });
+  // Άνοιγμα με /about, /?s=about (από το 404.html) ή παλιό σύνδεσμο με #about
+  (function () {
+    var q = /[?&]s=([a-z]+)/.exec(location.search);
+    var id = (q && q[1]) || location.pathname.slice(1) || decodeURIComponent(location.hash.slice(1));
+    if (!id || !history.replaceState) return;
+    var t = document.getElementById(id);
     addEventListener('load', function () {
-      var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      history.replaceState(null, '', location.pathname + location.search);
+      history.replaceState(null, '', t ? pathFor(id) : '/');
       if (t) t.scrollIntoView({ behavior: 'instant' });
     });
-  }
+  })();
 
   // Αντιγραφή διεύθυνσης με επιβεβαίωση στο ίδιο το κουμπί
   document.querySelectorAll('[data-copy]').forEach(function (btn) {

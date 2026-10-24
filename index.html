@@ -146,6 +146,8 @@
   --sage-rgb:   79, 111, 88;
   --glow-1:     #F2ECEA;
   --glow-2:     #EDF1EB;
+  --wm-green:   #616A59;   /* τα χρώματα του λογότυπου, λίγο βαθύτερα για να διαβάζονται */
+  --wm-tan:     #A27E5F;
 
   --serif: 'Literata', Georgia, 'Times New Roman', serif;
   --sans:  'Manrope', -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
@@ -178,6 +180,8 @@
   --sage-rgb:   147, 185, 158;
   --glow-1:     #2A2226;
   --glow-2:     #1F2722;
+  --wm-green:   #8C9883;
+  --wm-tan:     #B18D6E;
 }
 [data-theme="dark"] .visit-map iframe { filter: invert(.9) hue-rotate(180deg) saturate(.5) brightness(.95) !important; }
 [data-theme="dark"] .portrait { box-shadow: 0 22px 50px -28px rgba(0, 0, 0, .8); }
@@ -354,7 +358,19 @@ section { padding: 5.5rem 0; }
   display: grid; grid-template-columns: clamp(260px, 30vw, 400px) minmax(0, 1fr);
   column-gap: clamp(2.5rem, 5vw, 4.5rem); row-gap: 3rem; align-items: center;
 }
+/* Λογότυπο και «THERAPY VOICES» (Playfair Display, η πιο κοντινή ελεύθερη στη The Seasons) */
+@font-face { font-family: 'Playfair Wordmark'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url(./fonts/playfair-wordmark.woff) format('woff'); }
+.intro-brand { display: grid; justify-items: center; gap: 1.1rem; align-self: start; }
+.intro-logo { width: min(240px, 100%); }
 .intro-logo img { width: 100%; height: auto; }
+.wordmark {
+  margin: 0; text-align: center; white-space: nowrap;
+  font-family: 'Playfair Wordmark', 'Playfair Display', Georgia, serif; font-weight: 500;
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem); letter-spacing: .14em; text-transform: uppercase;
+}
+.wordmark .wm-a { color: var(--wm-green); }
+.wordmark .wm-b { color: var(--wm-tan); }
 .intro-name {
   font-size: clamp(2.8rem, 6vw, 4.8rem); line-height: 1.04; letter-spacing: -.02em;
   margin: 0 0 1rem;
@@ -367,7 +383,7 @@ section { padding: 5.5rem 0; }
 .intro-titles span + span { color: var(--plum); }
 .intro-divider { grid-column: 1 / -1; height: 1px; background: var(--rule); }
 .about-text { align-self: start; }
-.intro .portrait { align-self: start; }
+.intro .portrait { align-self: center; }
 
 /* Το όνομα ανεβαίνει γράμμα-γράμμα, με απαλό θόλωμα που καθαρίζει */
 [data-letters] .lw { display: inline-block; white-space: nowrap; }
@@ -406,9 +422,10 @@ section { padding: 5.5rem 0; }
 @media (max-width: 900px) {
   .intro { padding: 2rem 0 4rem; }
   .intro-grid { grid-template-columns: 1fr; row-gap: 2rem; }
-  .intro-logo { justify-self: center; width: min(240px, 62vw); }
+  .intro-brand { justify-self: center; }
+  .intro-logo { width: min(200px, 55vw); }
   .intro-name { font-size: clamp(2.5rem, 11vw, 3.4rem); }
-  .intro .portrait { max-width: 300px; }
+  .intro .portrait { max-width: 280px; }
 }
 
 /* ============================================================
@@ -737,16 +754,13 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
 <main id="main">
 
   <!-- ============================ ΑΡΧΗ + ΠΟΙΑ ΕΙΜΑΙ ============================
-       Μία ενότητα, δύο σειρές στο ίδιο πλέγμα: λογότυπο πάνω από τη φωτογραφία,
-       όνομα και τίτλοι πάνω από το βιογραφικό -->
+       Μία ενότητα, δύο σειρές στο ίδιο πλέγμα: η φωτογραφία δίπλα στο όνομα και τους
+       τίτλους, και από κάτω το λογότυπο με το «Therapy Voices» δίπλα στο βιογραφικό -->
   <section class="intro" id="top">
     <div class="wrap intro-grid">
-      <picture class="intro-logo">
-        <source srcset="./img/logo-2-420.webp 420w, ./img/logo-2.webp 640w"
-                sizes="(max-width: 900px) min(240px, 62vw), clamp(260px, 30vw, 400px)" type="image/webp">
-        <img src="./img/logo-2.png" alt="Λογότυπο Therapy Voices: δύο άνθρωποι που μιλούν, με πεταλούδες ανάμεσά τους"
-             width="640" height="581" fetchpriority="high">
-      </picture>
+      <div class="portrait">
+        <img src="./img/katerina.jpg" alt="Κατερίνα Λαζαρίδου" width="680" height="850" fetchpriority="high" decoding="async">
+      </div>
       <div class="intro-text">
         <h1 class="intro-name" data-letters>Κατερίνα Λαζαρίδου</h1>
         <script>tvLetters(document.querySelector('.intro-name'));</script>
@@ -762,8 +776,14 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
 
       <div class="intro-divider" id="about" aria-hidden="true"></div>
 
-      <div class="portrait">
-        <img src="./img/katerina.jpg" alt="Κατερίνα Λαζαρίδου" width="680" height="850" loading="lazy" decoding="async">
+      <div class="intro-brand">
+        <picture class="intro-logo">
+          <source srcset="./img/logo-2-420.webp 420w, ./img/logo-2.webp 640w"
+                  sizes="(max-width: 900px) min(200px, 55vw), 240px" type="image/webp">
+          <img src="./img/logo-2.png" alt="Λογότυπο Therapy Voices: δύο άνθρωποι που μιλούν, με πεταλούδες ανάμεσά τους"
+               width="640" height="581" loading="lazy" decoding="async">
+        </picture>
+        <p class="wordmark"><span class="wm-a">Therapy</span> <span class="wm-b">Voices</span></p>
       </div>
       <div class="about-text">
         <h2 class="sr-only">Ποια είμαι</h2>

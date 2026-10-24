@@ -306,6 +306,8 @@ section { padding: 5.5rem 0; }
 .post a:hover { transform: translateY(-4px); }
 .post img { display: block; width: 100%; height: auto; }
 .post figcaption { margin-top: 1.4rem; text-align: center; font-size: .9rem; font-weight: 500; color: var(--ink-3); }
+.post figcaption a { display: inline; color: inherit; text-decoration: none; border-radius: 0; box-shadow: none; outline: none; transition: color .2s; }
+.post figcaption a:hover { color: var(--sage); transform: none; }
 @media (max-width: 900px) {
   .approach-grid { grid-template-columns: 1fr; }
   .post { max-width: 300px; justify-self: center; }
@@ -487,9 +489,10 @@ section { padding: 5.5rem 0; }
 .change-art { width: 100%; height: auto; display: block; overflow: visible; }
 .change-art > g[stroke] { stroke: var(--plum); }
 .change-art > g[font-family] { fill: var(--sage); }
+/* η πηγή του σχεδίου: μέσα στο πράσινο πλαίσιο, μικρή, κάτω δεξιά, μακριά από τη γραμμή */
 .change-cap {
-  text-align: center; font-weight: 500;
-  font-size: .9rem; color: var(--ink-3); margin: .9rem 0 -2.5rem;
+  text-align: right; font-weight: 500;
+  font-size: .88rem; color: var(--ink-3); margin: .4rem 0 0;
 }
 .change-cap a { color: inherit; text-decoration: none; transition: color .2s; }
 .change-cap a:hover { color: var(--sage); }
@@ -824,7 +827,6 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
   .step::before { position: absolute; left: 0; top: 0; margin: 0; }
   .ways { grid-template-columns: 1fr; }
   section { padding: 4rem 0; }
-  .change-cap { margin-bottom: -1.5rem; }
   .wrap, .nav-in { padding: 0 1.4rem; }
   .foot-in { flex-direction: column; align-items: flex-start; }
 }
@@ -1013,10 +1015,9 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
     <text class="words w3"><textPath href="#p3" startOffset="12%">ΓΡΑΜΜΙΚΑ</textPath></text>
   </g>
 </svg>
+      <p class="change-cap"><a href="https://www.instagram.com/therapy.voices/" target="_blank" rel="noopener">από το therapy.voices</a></p>
     </div>
   </section>
-  <!-- η πηγή του σχεδίου, κάτω από το πράσινο πλαίσιο ώστε να μην πατάει πάνω στο σχέδιο -->
-  <p class="change-cap"><a href="https://www.instagram.com/therapy.voices/" target="_blank" rel="noopener">από το therapy.voices</a></p>
 
   <!-- ============================ ΠΡΟΣΕΓΓΙΣΗ ============================ -->
   <section id="approach">
@@ -1044,11 +1045,11 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
       </div>
       <figure class="post">
         <a href="https://www.instagram.com/therapy.voices/" target="_blank" rel="noopener">
-          <img src="./img/post-reminder-800.webp" srcset="./img/post-reminder-480.webp 480w, ./img/post-reminder-800.webp 800w"
+          <img src="./img/post-reminder-clean-800.webp" srcset="./img/post-reminder-clean-480.webp 480w, ./img/post-reminder-clean-800.webp 800w"
                sizes="(max-width: 900px) 300px, 320px" width="800" height="1000" loading="lazy" decoding="async"
                alt="Ανάρτηση «Reminder»: Τα συμπτώματά σου δεν είναι εχθροί σου, όσο κι αν σε δυσκολεύουν. Άκουσε τι θέλουν να σου πουν για σένα!">
         </a>
-        <figcaption>από το therapy.voices</figcaption>
+        <figcaption><a href="https://www.instagram.com/therapy.voices/" target="_blank" rel="noopener">από το therapy.voices</a></figcaption>
       </figure>
       </div>
     </div>

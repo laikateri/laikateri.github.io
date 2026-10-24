@@ -23,7 +23,7 @@
 <meta property="og:url" content="https://therapy-voices.com/">
 <meta property="og:site_name" content="Therapy Voices">
 <meta property="og:title" content="Κατερίνα Λαζαρίδου – Κλινική Ψυχολόγος MSc, ΑΠΘ – Συστημική Ψυχοθεραπεύτρια">
-<meta property="og:description" content="Κλινική ψυχολόγος MSc (ΑΠΘ) και συστημική ψυχοθεραπεύτρια στη Θεσσαλονίκη. Ατομική, οικογενειακή, ζεύγους, συμβουλευτική γονέων.">
+<meta property="og:description" content="Κλινική ψυχολόγος MSc (ΑΠΘ) και συστημική ψυχοθεραπεύτρια στη Θεσσαλονίκη. Ατομική ψυχοθεραπεία ενηλίκων, οικογενειακή, ζεύγους, συμβουλευτική γονέων. Δια ζώσης ή διαδικτυακά.">
 <meta property="og:image" content="https://therapy-voices.com/katerina.jpg">
 <meta property="og:image:alt" content="Κατερίνα Λαζαρίδου">
 <meta name="twitter:card" content="summary">
@@ -48,7 +48,9 @@
   "name": "Κατερίνα Λαζαρίδου",
   "description": "Κλινική ψυχολόγος MSc (ΑΠΘ) και συστημική ψυχοθεραπεύτρια στη Θεσσαλονίκη.",
   "alternateName": "Therapy Voices",
-  "areaServed": "Θεσσαλονίκη",
+  "areaServed": ["Θεσσαλονίκη", "Ελλάδα"],
+  "knowsAbout": ["Ατομική ψυχοθεραπεία ενηλίκων", "Οικογενειακή ψυχοθεραπεία", "Θεραπεία ζεύγους",
+                 "Συμβουλευτική γονέων", "Συστημική ψυχοθεραπεία", "Διαδικτυακές συνεδρίες"],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Βασιλέως Ηρακλείου 14",
@@ -138,7 +140,6 @@
   --name-green: #4B5D45;   /* όπως στην κάρτα: όνομα πράσινο, τίτλοι μπεζ */
   --title-tan:  #886B50;
 
-  --serif: var(--sans);   /* παλιό όνομα· όλο το site είναι πλέον σε Manrope */
   --sans:  'Manrope', -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
            'Segoe UI', system-ui, Arial, sans-serif;
   --nav-h: 64px;
@@ -312,7 +313,6 @@ section { padding: 5.5rem 0; }
   .approach-grid { grid-template-columns: 1fr; }
   .post { max-width: 300px; justify-self: center; }
 }
-.section-head p { color: var(--ink-2); margin-top: .7rem; }
 
 /* ============================================================
    Hero / Ποια είμαι
@@ -350,12 +350,6 @@ section { padding: 5.5rem 0; }
 
 .portrait { transition: transform .5s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; will-change: transform; }
 
-/* Το κουμπί του βιογραφικού: το βελάκι «πέφτει» στο δίσκο */
-.btn-ghost:hover svg .arrow { animation: drop .7s cubic-bezier(.3,.7,.3,1); }
-@keyframes drop {
-  0% { transform: translateY(0); } 40% { transform: translateY(4px); opacity: 0; }
-  41% { transform: translateY(-7px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; }
-}
 .btn-primary:hover svg { animation: nudge .6s ease-in-out; }
 @keyframes nudge { 50% { transform: translateX(3px) rotate(-6deg); } }
 
@@ -599,9 +593,6 @@ section { padding: 5.5rem 0; }
 }
 @keyframes step-pop { 45% { transform: scale(1.16); } }
 
-/* ============================================================
-   Δυσκολίες — ήσυχη λίστα, όχι κάρτες
-   ============================================================ */
 /* Υπηρεσίες: άνθρωπος στο κέντρο, βελάκια προς τις λέξεις γύρω του.
    Οι λέξεις είναι HTML πάνω στο ίδιο πλέγμα 1000×560 με το σχέδιο και μεγαλώνουν μαζί του (cqw) */
 .concerns { position: relative; max-width: 1000px; margin: 4rem auto 0; aspect-ratio: 1000 / 560; container-type: inline-size; }
@@ -692,14 +683,6 @@ section { padding: 5.5rem 0; }
 .way-v { display: block; font-size: 1.04rem; color: var(--ink); font-weight: 600; word-break: break-word; }
 .way:hover .way-v { color: var(--sage-deep); }
 
-.place-line {
-  display: flex; align-items: center; justify-content: center; gap: .6rem;
-  margin: 2.2rem auto 0; font-size: .96rem; color: var(--ink-2); text-align: center;
-}
-.place-line svg { width: 19px; height: 19px; flex: none; fill: none; stroke: var(--sage);
-                  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.place-line b { color: var(--ink); font-weight: 700; }
-
 /* Κράτηση ραντεβού online */
 .booking { text-align: center; margin: 0 auto 2.4rem; max-width: 34rem; }
 .booking .btn { font-size: 1rem; padding: .95rem 1.8rem; }
@@ -733,9 +716,7 @@ a, button, summary, label, [role="button"] { cursor: url("data:image/svg+xml,%3C
 }
 .visit-info { padding: 2rem 1.9rem; }
 .visit-info .way-ic { margin: 0 0 1rem; }
-.visit-info h3 { font-family: var(--sans); font-weight: 600; font-size: 1.25rem; margin-bottom: .5rem; }
 .visit-info address { font-style: normal; color: var(--ink); font-weight: 600; margin-bottom: .9rem; }
-.visit-info p { font-size: .94rem; }
 .visit-info .btn-row { margin-top: 1.4rem; gap: .6rem; }
 .visit-info .btn { padding: .65rem 1.2rem; font-size: .88rem; }
 .visit-map { position: relative; min-height: 340px; background: var(--sage-band); }
@@ -750,22 +731,22 @@ button.btn { font-family: var(--sans); }
 
 /* Γραμμές για ώρες κρίσης: ήρεμο, ορατό, όχι τρομακτικό */
 .crisis {
-  max-width: 42rem; margin: 0 auto; padding: 1.6rem 1.8rem;
+  max-width: 60rem; margin: 0 auto; padding: 1.5rem 2rem;
   background: var(--surface); border: 1px solid var(--rule-soft);
   border-left: 3px solid var(--plum); border-radius: 14px;
 }
-.crisis-sec { padding: 4.5rem 0; }
+.crisis-sec { padding: 3.5rem 0; }
 #contact .steps { margin-bottom: 4rem; }
-.quote-sec .post { max-width: 440px; margin: 0 auto; }
-@media (max-width: 600px) { .quote-sec .post { max-width: 300px; } }
-.crisis h3 { font-size: 1.1rem; margin-bottom: .45rem; }
+.quote-sec .post { max-width: 560px; margin: 0 auto; }
+.crisis h2 { font-size: 1.1rem; line-height: 1.35; letter-spacing: -.01em; margin-bottom: .45rem; }
 .crisis p { font-size: .93rem; margin-bottom: .7rem; }
-.crisis ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; font-size: .93rem; }
-.crisis li { display: grid; grid-template-columns: 5.4em 1fr; gap: .4rem; align-items: baseline; }
+/* οι τρεις αριθμοί δίπλα-δίπλα, για να μην πιάνει πολύ ύψος */
+.crisis ul { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; font-size: .9rem; }
+.crisis li { display: grid; gap: .2rem; align-content: start; }
 .crisis-nums { color: var(--plum); }
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .crisis { padding: 1.3rem 1.2rem; }
-  .crisis li { grid-template-columns: 1fr; gap: .1rem; }
+  .crisis ul { grid-template-columns: 1fr; gap: .9rem; }
 }
 .crisis-note { font-size: .86rem; color: var(--ink-3); margin: 1rem 0 0; padding-top: .9rem; border-top: 1px solid var(--rule-soft); }
 .crisis a { text-decoration: none; color: var(--plum); }
@@ -803,6 +784,9 @@ footer {
 .foot-logo { flex: none; display: grid; justify-items: center; gap: .35rem; }
 .foot-logo img { width: 84px; height: auto; }
 .foot-logo .wordmark { font-size: .78rem; }
+/* στο μικρό μέγεθος το μπεζ σκουραίνει λίγο για να διαβάζεται */
+.foot-logo .wm-b { color: #7A5E45; }
+[data-theme="dark"] .foot-logo .wm-b { color: var(--wm-tan); }
 .foot-name { color: var(--ink-2); margin-bottom: .3rem; }
 .foot-copy { flex-basis: 100%; align-self: stretch; text-align: center; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
 footer a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .2em; }
@@ -883,7 +867,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
         <div class="intro-brand">
           <picture class="intro-logo">
             <source srcset="./img/logo-2-420.webp 420w, ./img/logo-2.webp 640w"
-                    sizes="(max-width: 900px) 150px, 190px" type="image/webp">
+                    sizes="(max-width: 900px) 160px, 220px" type="image/webp">
             <img src="./img/logo-2.png" alt="Λογότυπο Therapy Voices: δύο άνθρωποι που μιλούν, με πεταλούδες ανάμεσά τους"
                  width="640" height="581" fetchpriority="high">
           </picture>
@@ -910,7 +894,10 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
       </div>
 
       <div class="portrait">
-        <img src="./img/katerina.jpg" alt="Κατερίνα Λαζαρίδου" width="680" height="850" loading="lazy" decoding="async">
+        <picture>
+          <source srcset="./img/katerina-340.webp 340w, ./img/katerina-680.webp 680w" sizes="(max-width: 900px) 280px, 360px" type="image/webp">
+          <img src="./img/katerina.jpg" alt="Κατερίνα Λαζαρίδου" width="680" height="850" decoding="async">
+        </picture>
       </div>
 
       <div class="about-text">
@@ -928,7 +915,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
 
           <p>Παράλληλα, ειδικεύτηκε στη Συστημική Ψυχοθεραπεία και Συμβουλευτική, παρακολουθώντας
           το τετραετές εκπαιδευτικό πρόγραμμα στο Κέντρο Συστημικής Μελέτης και Θεραπείας
-          (Κε.Σ.Με.Θ), ενώ διατελεί και ενεργό μέλος της Συστημικής Εταιρείας Βορείου Ελλάδος.</p>
+          (Κε.Σ.Με.Θ.), ενώ διατελεί και ενεργό μέλος της Συστημικής Εταιρείας Βορείου Ελλάδος.</p>
 
           <p>Η Κατερίνα διαθέτει επαγγελματική εμπειρία από ποικίλα κλινικά πλαίσια, όπως δομές
           του Ψυχιατρικού Νοσοκομείου Θεσσαλονίκης, Κέντρα Ψυχικής Υγείας και Ψυχιατρικές Κλινικές
@@ -944,7 +931,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
         <ul class="creds">
           <li><b>MSc Κλινικής Ψυχολογίας &amp; Νευροψυχολογίας</b>, ΑΠΘ</li>
           <li><b>Πτυχίο Ψυχολογίας</b>, ΑΠΘ — με άδεια ασκήσεως επαγγέλματος</li>
-          <li><b>Τετραετής εκπαίδευση στη Συστημική Ψυχοθεραπεία και Συμβουλευτική</b>, Κε.Σ.Με.Θ</li>
+          <li><b>Τετραετής εκπαίδευση στη Συστημική Ψυχοθεραπεία και Συμβουλευτική</b>, Κε.Σ.Με.Θ.</li>
           <li><b>Μέλος</b> της Συστημικής Εταιρείας Βορείου Ελλάδος</li>
         </ul>
       </div>
@@ -1202,7 +1189,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
       <!-- Για ώρες κρίσης: η θεραπεύτρια δεν απαντά πάντα αμέσως. Οι αριθμοί ελέγχθηκαν τον Οκτώβριο 2026 -->
       <aside class="crisis" aria-labelledby="crisis-h">
         <div>
-          <h3 id="crisis-h">Σε περίπτωση έκτακτης ανάγκης</h3>
+          <h2 id="crisis-h">Σε περίπτωση έκτακτης ανάγκης</h2>
           <p>Εάν αντιμετωπίζετε μια επείγουσα κατάσταση ψυχικής υγείας, μπορείτε να
           απευθυνθείτε στις ακόλουθες υπηρεσίες:</p>
           <ul>
@@ -1215,6 +1202,19 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
           υποκαθιστούν τις αρμόδιες υπηρεσίες άμεσης βοήθειας σε καταστάσεις έκτακτης ανάγκης.</p>
         </div>
       </aside>
+    </div>
+  </section>
+  <!-- ============================ ΑΝΑΡΤΗΣΗ ============================ -->
+  <section class="band quote-sec" aria-label="Ανάρτηση από το therapy.voices">
+    <div class="wrap">
+      <figure class="post">
+        <a href="https://www.instagram.com/therapy.voices/" target="_blank" rel="noopener">
+          <img src="./img/post-chairs-900.webp" srcset="./img/post-chairs-480.webp 480w, ./img/post-chairs-900.webp 900w"
+               sizes="(max-width: 600px) 320px, 560px" width="900" height="900" loading="lazy" decoding="async"
+               alt="Ανάρτηση: δύο πολυθρόνες αντικριστά με φυτά, και η φράση «Πού να ξέρω τι σκέφτομαι, αν δεν ακούσω τι λέω…»">
+        </a>
+        <figcaption><a href="https://www.instagram.com/therapy.voices/" target="_blank" rel="noopener">από το therapy.voices</a></figcaption>
+      </figure>
     </div>
   </section>
   <!-- ============================ ΕΠΙΚΟΙΝΩΝΙΑ ============================ -->
@@ -1285,19 +1285,6 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
         </a>
       </div>
 
-    </div>
-  </section>
-  <!-- ============================ ΑΝΑΡΤΗΣΗ ============================ -->
-  <section class="band-sage quote-sec" aria-label="Ανάρτηση από το therapy.voices">
-    <div class="wrap">
-      <figure class="post">
-        <a href="https://www.instagram.com/therapy.voices/" target="_blank" rel="noopener">
-          <img src="./img/post-chairs-900.webp" srcset="./img/post-chairs-480.webp 480w, ./img/post-chairs-900.webp 900w"
-               sizes="(max-width: 600px) 300px, 440px" width="900" height="900" loading="lazy" decoding="async"
-               alt="Ανάρτηση: δύο πολυθρόνες αντικριστά με φυτά, και η φράση «Πού να ξέρω τι σκέφτομαι, αν δεν ακούσω τι λέω…»">
-        </a>
-        <figcaption><a href="https://www.instagram.com/therapy.voices/" target="_blank" rel="noopener">από το therapy.voices</a></figcaption>
-      </figure>
     </div>
   </section>
   <!-- ============================ ΤΟ ΓΡΑΦΕΙΟ ============================ -->
@@ -1418,7 +1405,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
     stepsTick();
   }
 
-  // ---- Word Rotate: ενήλικες → παιδιά και εφήβους → ζευγάρια → οικογένειες ----
+  // ---- Word Rotate: ενήλικες → ζευγάρια → οικογένειες ----
   var rot = document.querySelector('.rotate');
   if (rot && !reduce) {
     var rotWords = rot.children, wi = 0;

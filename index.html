@@ -324,18 +324,13 @@ section { padding: 5.5rem 0; }
   outline: 1.5px solid color-mix(in srgb, var(--sage) 70%, transparent); outline-offset: 10px;
 }
 
-.creds { list-style: none; margin: 2.4rem 0 0; padding: 0; }
-/* κάθε τίτλος σπουδών με ένα μικρό πράσινο σχεδιάκι σε κύκλο, όπως οι κάρτες των υπηρεσιών */
-.creds li { display: grid; grid-template-columns: 38px 1fr; gap: .85rem; align-items: center;
-            margin-bottom: .9rem; font-size: .9rem; line-height: 1.5; color: var(--ink-2); }
-.cred-ic {
-  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
-  color: var(--sage); background: var(--sage-soft);
-  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px color-mix(in srgb, var(--sage) 45%, transparent);
-}
-.cred-ic svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6;
-               stroke-linecap: round; stroke-linejoin: round; }
-.creds li:last-child { margin-bottom: 0; }
+.creds { list-style: none; margin: 2.4rem 0 0; padding: 1.3rem 1.4rem; border-radius: 16px;
+         background: var(--sage-band); border: 1.5px solid color-mix(in srgb, var(--sage) 45%, transparent); }
+/* οι σπουδές όλες μαζί σε ένα απαλό πράσινο πλαίσιο, με λεπτές γραμμές ανάμεσα */
+.creds li { padding: .8rem 0; font-size: .9rem; line-height: 1.5; color: var(--ink-2);
+            border-bottom: 1px solid color-mix(in srgb, var(--sage) 22%, transparent); }
+.creds li:first-child { padding-top: 0; }
+.creds li:last-child { padding-bottom: 0; border-bottom: 0; }
 .creds b { color: var(--ink); font-weight: 700; }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.9rem; }
@@ -907,10 +902,10 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
           </picture>
         </div>
         <ul class="creds">
-          <li><span class="cred-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6v4.2c1.5 1.4 3.4 2.2 5.5 2.2s4-.8 5.5-2.2v-4.2"/><path d="M21.5 9.5v5"/></svg></span><span><b>MSc Κλινικής Ψυχολογίας &amp; Νευροψυχολογίας</b>, ΑΠΘ</span></li>
-          <li><span class="cred-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 11.5h8M8 15h4"/></svg></span><span><b>Πτυχίο Ψυχολογίας</b>, ΑΠΘ — με άδεια ασκήσεως επαγγέλματος</span></li>
-          <li><span class="cred-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19c3-4 6-7 10-9.5"/></svg></span><span><b>Τετραετής εκπαίδευση στη Συστημική Ψυχοθεραπεία και Συμβουλευτική</b>, Κε.Σ.Με.Θ.</span></li>
-          <li><span class="cred-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3.3 2.8-5.2 5.5-5.2s4.9 1.9 5.5 5.2M14.6 14.2c.6-.2 1.2-.3 1.9-.3 2.2 0 3.8 1.6 4.2 4.4"/></svg></span><span><b>Μέλος</b> της Συστημικής Εταιρείας Βορείου Ελλάδος</span></li>
+          <li><b>MSc Κλινικής Ψυχολογίας &amp; Νευροψυχολογίας</b>, ΑΠΘ</li>
+          <li><b>Πτυχίο Ψυχολογίας</b>, ΑΠΘ — με άδεια ασκήσεως επαγγέλματος</li>
+          <li><b>Τετραετής εκπαίδευση στη Συστημική Ψυχοθεραπεία και Συμβουλευτική</b>, Κε.Σ.Με.Θ.</li>
+          <li><b>Μέλος</b> της Συστημικής Εταιρείας Βορείου Ελλάδος</li>
         </ul>
       </div>
 

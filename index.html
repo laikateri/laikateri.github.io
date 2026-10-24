@@ -324,8 +324,8 @@ section { padding: 5.5rem 0; }
   outline: 1.5px solid color-mix(in srgb, var(--sage) 70%, transparent); outline-offset: 10px;
 }
 
-.creds { list-style: none; margin: 1.8rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--rule); }
-.creds li { position: relative; padding-left: 1.4rem; margin-bottom: .7rem; font-size: .95rem; color: var(--ink-2); }
+.creds { list-style: none; margin: 2.4rem 0 0; padding: 0; }
+.creds li { position: relative; padding-left: 1.4rem; margin-bottom: .75rem; font-size: .9rem; line-height: 1.55; color: var(--ink-2); }
 .creds li:last-child { margin-bottom: 0; }
 .creds li::before {
   content: ''; position: absolute; left: 0; top: .62em;
@@ -427,7 +427,7 @@ section { padding: 5.5rem 0; }
 .scroll-cue:hover { background: var(--sage); border-color: var(--sage); color: var(--on-sage); }
 @keyframes cue-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
 .about-text { align-self: start; }
-.intro .portrait { align-self: start; }
+.about-side { align-self: start; }
 
 /* Το όνομα ανεβαίνει γράμμα-γράμμα, με απαλό θόλωμα που καθαρίζει */
 [data-letters] .lw { display: inline-block; white-space: nowrap; }
@@ -472,7 +472,7 @@ section { padding: 5.5rem 0; }
   .intro-logo { width: 160px; }
   .intro-name { font-size: clamp(1.9rem, 8.6vw, 2.6rem); white-space: normal; }
   .intro-titles { font-size: clamp(1.1rem, 4.8vw, 1.35rem); }
-  .intro .portrait { max-width: 280px; justify-self: center; }
+  .intro .portrait { max-width: 280px; margin: 0 auto; }
 }
 
 /* ============================================================
@@ -893,11 +893,20 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
         </a>
       </div>
 
-      <div class="portrait">
-        <picture>
-          <source srcset="./img/katerina-340.webp 340w, ./img/katerina-680.webp 680w" sizes="(max-width: 900px) 280px, 360px" type="image/webp">
-          <img src="./img/katerina.jpg" alt="Κατερίνα Λαζαρίδου" width="680" height="850" decoding="async">
-        </picture>
+      <!-- Αριστερά: η φωτογραφία και από κάτω οι σπουδές -->
+      <div class="about-side">
+        <div class="portrait">
+          <picture>
+            <source srcset="./img/katerina-340.webp 340w, ./img/katerina-680.webp 680w" sizes="(max-width: 900px) 280px, 360px" type="image/webp">
+            <img src="./img/katerina.jpg" alt="Κατερίνα Λαζαρίδου" width="680" height="850" decoding="async">
+          </picture>
+        </div>
+        <ul class="creds">
+          <li><b>MSc Κλινικής Ψυχολογίας &amp; Νευροψυχολογίας</b>, ΑΠΘ</li>
+          <li><b>Πτυχίο Ψυχολογίας</b>, ΑΠΘ — με άδεια ασκήσεως επαγγέλματος</li>
+          <li><b>Τετραετής εκπαίδευση στη Συστημική Ψυχοθεραπεία και Συμβουλευτική</b>, Κε.Σ.Με.Θ.</li>
+          <li><b>Μέλος</b> της Συστημικής Εταιρείας Βορείου Ελλάδος</li>
+        </ul>
       </div>
 
       <div class="about-text">
@@ -927,13 +936,6 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
           στο Φίλυρο, ενώ ταυτόχρονα παρέχει ψυχολογική υποστήριξη ιδιωτικά δια ζώσης ή
           διαδικτυακά.</p>
         </div>
-
-        <ul class="creds">
-          <li><b>MSc Κλινικής Ψυχολογίας &amp; Νευροψυχολογίας</b>, ΑΠΘ</li>
-          <li><b>Πτυχίο Ψυχολογίας</b>, ΑΠΘ — με άδεια ασκήσεως επαγγέλματος</li>
-          <li><b>Τετραετής εκπαίδευση στη Συστημική Ψυχοθεραπεία και Συμβουλευτική</b>, Κε.Σ.Με.Θ.</li>
-          <li><b>Μέλος</b> της Συστημικής Εταιρείας Βορείου Ελλάδος</li>
-        </ul>
       </div>
     </div>
   </section>

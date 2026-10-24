@@ -728,7 +728,7 @@ a, button, summary, label, [role="button"] { cursor: url("data:image/svg+xml,%3C
 /* Το γραφείο: στοιχεία αριστερά, χάρτης δεξιά */
 .visit {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  max-width: 54rem; margin: 2.4rem auto 0;
+  max-width: 54rem; margin: 0 auto;
   background: var(--surface); border: 1px solid var(--rule-soft); border-radius: 16px; overflow: hidden;
 }
 .visit-info { padding: 2rem 1.9rem; }
@@ -755,9 +755,7 @@ button.btn { font-family: var(--sans); }
   border-left: 3px solid var(--plum); border-radius: 14px;
 }
 .crisis-sec { padding: 4.5rem 0; }
-/* υπότιτλοι μέσα στην Επικοινωνία */
-.sub-head { text-align: center; font-size: 1.25rem; font-weight: 600; margin: 0 0 2.2rem; }
-#contact .steps { margin-bottom: 4.5rem; }
+#contact .steps { margin-bottom: 4rem; }
 .crisis h3 { font-size: 1.1rem; margin-bottom: .45rem; }
 .crisis p { font-size: .93rem; margin-bottom: .7rem; }
 .crisis ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; font-size: .93rem; }
@@ -1224,8 +1222,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
         <h2>Επικοινωνία</h2>
       </div>
 
-      <!-- Πρώτη επικοινωνία: τα τρία βήματα, και από κάτω οι τρόποι επικοινωνίας και το γραφείο -->
-      <h3 class="sub-head">Πρώτη επικοινωνία</h3>
+      <!-- Τα τρία βήματα της πρώτης επικοινωνίας, και από κάτω οι τρόποι επικοινωνίας -->
       <div class="steps" id="start">
         <div class="step">
           <h3>Επικοινωνείτε μαζί μου</h3>
@@ -1249,7 +1246,6 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
         </div>
       </div>
 
-      <h3 class="sub-head">Πώς θα με βρείτε</h3>
 
       <!-- Εμφανίζεται μόνο όταν υπάρχει link στο <meta name="booking-url"> -->
       <div class="booking" hidden>
@@ -1287,13 +1283,20 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
         </a>
       </div>
 
+    </div>
+  </section>
+  <!-- ============================ ΤΟ ΓΡΑΦΕΙΟ ============================ -->
+  <section class="band office-sec">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Το γραφείο</h2>
+      </div>
       <!-- Το γραφείο. Χάρτης Google Maps με αναζήτηση της ακριβούς διεύθυνσης -->
       <div class="visit" id="office">
         <div class="visit-info">
           <span class="way-ic">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
           </span>
-          <h3>Το γραφείο</h3>
           <address>Βασιλέως Ηρακλείου 14<br>546 25 Θεσσαλονίκη</address>
           <div class="btn-row">
             <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Vasileos+Irakleiou+14,+Thessaloniki+546+25,+Greece" target="_blank" rel="noopener">
@@ -1311,7 +1314,6 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
             src="https://www.google.com/maps?q=Vasileos+Irakleiou+14,+Thessaloniki+546+25,+Greece&amp;hl=el&amp;z=17&amp;output=embed"></iframe>
         </div>
       </div>
-
     </div>
   </section>
 </main>

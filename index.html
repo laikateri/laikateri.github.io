@@ -748,7 +748,7 @@ button.btn { font-family: var(--sans); }
 /* Γραμμές για ώρες κρίσης: ήρεμο, ορατό, όχι τρομακτικό */
 .crisis {
   display: flex; gap: 1.1rem; align-items: flex-start;
-  max-width: 40rem; margin: 2.4rem auto 0; padding: 1.4rem 1.5rem;
+  max-width: 42rem; margin: 3.5rem auto 0; padding: 1.5rem 1.6rem;
   background: var(--surface); border: 1px solid var(--rule-soft);
   border-left: 3px solid var(--plum); border-radius: 14px;
 }
@@ -757,7 +757,14 @@ button.btn { font-family: var(--sans); }
 .crisis h3 { font-size: 1.02rem; margin-bottom: .35rem; }
 .crisis p { font-size: .93rem; margin-bottom: .7rem; }
 .crisis ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; font-size: .93rem; }
-.crisis li { display: grid; grid-template-columns: 3.6em 1fr; align-items: baseline; }
+.crisis li { display: grid; grid-template-columns: 5.4em 1fr; gap: .4rem; align-items: baseline; }
+.crisis-nums { color: var(--plum); }
+@media (max-width: 600px) {
+  .crisis { padding: 1.3rem 1.2rem; }
+  .crisis > svg { display: none; }
+  .crisis li { grid-template-columns: 1fr; gap: .1rem; }
+}
+.crisis-note { font-size: .86rem; color: var(--ink-3); margin: 1rem 0 0; padding-top: .9rem; border-top: 1px solid var(--rule-soft); }
 .crisis a { text-decoration: none; color: var(--plum); }
 .crisis a b { font-size: 1.08rem; font-weight: 700; }
 .crisis a:hover { text-decoration: underline; }
@@ -1223,6 +1230,23 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
         <li style="--x:23.84%;--y:77.15%;--ux:-0.865;--uy:0.502;--i:7">Μεταβάσεις ζωής</li>
         </ul>
       </div>
+      <!-- Για ώρες κρίσης: η θεραπεύτρια δεν απαντά πάντα αμέσως. Οι αριθμοί ελέγχθηκαν τον Οκτώβριο 2026 -->
+      <aside class="crisis" aria-labelledby="crisis-h">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.2-9.4C1.6 8 3.9 4.5 7.4 4.5c2 0 3.6 1.1 4.6 2.6 1-1.5 2.6-2.6 4.6-2.6 3.5 0 5.8 3.5 4.6 7.1C19.5 16.4 12 21 12 21z"/></svg>
+        <div>
+          <h3 id="crisis-h">Σε περίπτωση έκτακτης ανάγκης</h3>
+          <p>Εάν αντιμετωπίζετε μια επείγουσα κατάσταση ψυχικής υγείας, μπορείτε να
+          απευθυνθείτε στις ακόλουθες υπηρεσίες:</p>
+          <ul>
+            <li><a href="tel:10306"><b>10306</b></a> <span>Εθνική Γραμμή Ψυχοκοινωνικής Υποστήριξης. Παρέχει 24ωρη υποστήριξη, δωρεάν και ανώνυμα.</span></li>
+            <li><a href="tel:1018"><b>1018</b></a> <span>Γραμμή Παρέμβασης για την Αυτοκτονία. Παρέχει υποστήριξη σε 24ωρη βάση.</span></li>
+            <li><span class="crisis-nums"><a href="tel:112"><b>112</b></a> / <a href="tel:166"><b>166</b></a></span> <span>Για άμεση ιατρική βοήθεια ή μεταφορά σε εφημερεύον νοσοκομείο.</span></li>
+          </ul>
+          <p class="crisis-note"><b>Σημαντική σημείωση:</b> Οι υπηρεσίες ψυχοθεραπείας που παρουσιάζονται
+          στον παρόντα ιστότοπο δεν αποτελούν υπηρεσίες επείγουσας παρέμβασης και δεν
+          υποκαθιστούν τις αρμόδιες υπηρεσίες άμεσης βοήθειας σε καταστάσεις έκτακτης ανάγκης.</p>
+        </div>
+      </aside>
     </div>
   </section>
   <!-- ============================ ΕΠΙΚΟΙΝΩΝΙΑ ============================ -->
@@ -1276,8 +1300,6 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
           </span>
           <h3>Το γραφείο</h3>
           <address>Βασιλέως Ηρακλείου 14<br>546 25 Θεσσαλονίκη</address>
-          <p>Στο κέντρο της πόλης, ανάμεσα στην Εγνατία και την Ερμού. Οι συνεδρίες γίνονται
-          εδώ ή διαδικτυακά μέσω Microsoft Teams ή Google Meet.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Vasileos+Irakleiou+14,+Thessaloniki+546+25,+Greece" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5l17-7.5-7.5 17-2-7.5z"/></svg>
@@ -1295,19 +1317,6 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
         </div>
       </div>
 
-      <!-- Για ώρες κρίσης: η θεραπεύτρια δεν απαντά πάντα αμέσως. Οι αριθμοί ελέγχθηκαν τον Οκτώβριο 2026 -->
-      <aside class="crisis" aria-labelledby="crisis-h">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.2-9.4C1.6 8 3.9 4.5 7.4 4.5c2 0 3.6 1.1 4.6 2.6 1-1.5 2.6-2.6 4.6-2.6 3.5 0 5.8 3.5 4.6 7.1C19.5 16.4 12 21 12 21z"/></svg>
-        <div>
-          <h3 id="crisis-h">Αν τα πράγματα είναι δύσκολα αυτή τη στιγμή</h3>
-          <p>Δεν μπορώ πάντα να απαντήσω αμέσως. Αν σκέφτεστε να βλάψετε τον εαυτό σας ή
-          κάποιος κινδυνεύει, μη μείνετε μόνοι: υπάρχουν άνθρωποι που απαντούν τώρα.</p>
-          <ul>
-            <li><a href="tel:1018"><b>1018</b></a> Γραμμή Παρέμβασης για την Αυτοκτονία, όλο το 24ωρο, ανώνυμα</li>
-            <li><a href="tel:112"><b>112</b></a> Αριθμός έκτακτης ανάγκης</li>
-          </ul>
-        </div>
-      </aside>
     </div>
   </section>
 </main>

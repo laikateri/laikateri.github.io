@@ -352,15 +352,26 @@ section { padding: 5.5rem 0; }
 /* Λογότυπο και «THERAPY VOICES» (Playfair Display, η πιο κοντινή ελεύθερη στη The Seasons) */
 @font-face { font-family: 'Playfair Wordmark'; font-style: normal; font-weight: 500; font-display: swap;
   src: url(./fonts/playfair-wordmark.woff) format('woff'); }
-/* Πρώτη σειρά: λογότυπο και όνομα στην ίδια ευθεία */
+/* Πρώτη σειρά: το λογότυπο στη μέση του ύψους από το «Κατερίνα Λαζαρίδου» ως το
+   «Συστημική Ψυχοθεραπεύτρια». Το .intro-text «διαλύεται» στο πλέγμα, ώστε το λογότυπο
+   να πιάνει μόνο τις δύο πρώτες σειρές (όνομα, τίτλοι) */
 .intro-head {
-  /* η κορυφή του λογότυπου στην ίδια ευθεία με την κορυφή του «Κατερίνα Λαζαρίδου» */
-  grid-column: 1 / -1; display: flex; align-items: flex-start; justify-content: center;
-  gap: clamp(3rem, 8vw, 7.5rem); padding: 1rem 0 .5rem;
+  grid-column: 1 / -1; display: grid; grid-template-columns: auto auto; justify-content: center;
+  column-gap: clamp(3rem, 8vw, 7.5rem); padding: 1rem 0 .5rem;
 }
-/* 0.237 × μέγεθος ονόματος = πόσο κάτω από την κορυφή της γραμμής αρχίζουν τα κεφαλαία της Manrope */
-.intro-head .intro-brand { margin-top: calc(clamp(2.2rem, 4.3vw, 3.6rem) * .237); }
-.intro-brand { flex: none; display: grid; justify-items: center; gap: .7rem; }
+.intro-head .intro-text { display: contents; }
+.intro-head .intro-text > * { grid-column: 2; }
+/* αν το λογότυπο είναι πιο ψηλό, όνομα και τίτλοι μένουν μαζί στη μέση του */
+.intro-head .intro-name { align-self: end; }
+.intro-head .intro-titles { align-self: start; }
+.intro-head .intro-sub { margin-top: 1.2rem; }
+/* το όνομα έχει κενό πάνω από τα κεφαλαία, το «THERAPY VOICES» κάτω από τα γράμματα·
+   το μικρό κατέβασμα φέρνει τη μέση του λογότυπου στη μέση των γραμμάτων */
+.intro-head .intro-brand {
+  grid-column: 1; grid-row: 1 / span 2; align-self: center;
+  position: relative; top: calc(clamp(2.2rem, 4.3vw, 3.6rem) * .16);
+}
+.intro-brand { display: grid; justify-items: center; gap: .7rem; }
 .intro-logo { width: clamp(170px, 17vw, 220px); }
 .intro-logo img { width: 100%; height: auto; }
 .wordmark {
@@ -378,7 +389,7 @@ section { padding: 5.5rem 0; }
   margin: 0 0 .8rem; white-space: nowrap;
 }
 .intro-titles {
-  display: grid; gap: .25rem; margin: 0 0 1.8rem;
+  display: grid; gap: .25rem; margin: 0;
   font-size: clamp(1.25rem, 2.25vw, 1.9rem); font-weight: 400; line-height: 1.3;
   color: var(--title-tan);
 }
@@ -407,13 +418,13 @@ section { padding: 5.5rem 0; }
   animation-delay: calc(var(--i) * 38ms + .1s);
 }
 @keyframes letter-in { to { opacity: 1; transform: none; filter: none; } }
-.intro-sub { font-size: 1.14rem; max-width: 30rem; margin-left: auto; margin-right: auto; }
+.intro-sub { font-size: 1.14rem; max-width: 30rem; margin: 1.8rem auto 0; }
 
 /* Word Rotate: η λέξη στο τέλος της γραμμής αλλάζει ήρεμα, οπότε δεν σπρώχνει τίποτα */
 .rotate-line { white-space: nowrap; }
 .rotate { display: inline-grid; vertical-align: bottom; overflow: hidden; padding: 0 .1em .12em; margin: 0 -.1em -.12em; }
 .rotate > span {
-  grid-area: 1 / 1; font-weight: 600; color: var(--plum);
+  grid-area: 1 / 1; text-align: left; font-weight: 600; color: var(--plum);
   opacity: 0; transform: translateY(70%); filter: blur(4px);
   transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1), filter .55s ease;
 }
@@ -436,8 +447,9 @@ section { padding: 5.5rem 0; }
 @media (max-width: 900px) {
   .intro { padding: 2rem 0 4rem; }
   .intro-grid { grid-template-columns: 1fr; row-gap: 2rem; }
-  .intro-head { flex-direction: column; align-items: center; gap: 1.8rem; padding: 0; }
-  .intro-head .intro-brand { margin-top: 0; }
+  .intro-head { grid-template-columns: 1fr; justify-items: center; padding: 0; }
+  .intro-head .intro-text > * { grid-column: 1; }
+  .intro-head .intro-brand { grid-row: auto; top: 0; margin-bottom: 1.8rem; }
   .intro-logo { width: 160px; }
   .intro-name { font-size: clamp(1.9rem, 8.6vw, 2.6rem); white-space: normal; }
   .intro-titles { font-size: clamp(1.1rem, 4.8vw, 1.35rem); }
@@ -789,9 +801,9 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
           <h1 class="intro-name" data-letters>Κατερίνα Λαζαρίδου</h1>
           <script>tvLetters(document.querySelector('.intro-name'));</script>
           <p class="intro-titles"><span>Κλινική Ψυχολόγος MSc, ΑΠΘ</span><span>Συστημική Ψυχοθεραπεύτρια</span></p>
-          <p class="intro-sub">Στη Θεσσαλονίκη ή διαδικτυακά,<br>
-            <span class="sr-only">για ενήλικες, παιδιά και εφήβους, ζευγάρια και οικογένειες.</span>
-            <span class="rotate-line" aria-hidden="true">για <span class="rotate"><span class="on">ενήλικες</span><span>παιδιά και εφήβους</span><span>ζευγάρια</span><span>οικογένειες</span></span></span>
+          <p class="intro-sub">Στη Θεσσαλονίκη και διαδικτυακά,<br>
+            <span class="sr-only">για ενήλικες, ζευγάρια και οικογένειες.</span>
+            <span class="rotate-line" aria-hidden="true">για <span class="rotate"><span class="on">ενήλικες</span><span>ζευγάρια</span><span>οικογένειες</span></span></span>
           </p>
           <div class="btn-row intro-actions">
             <a href="#contact" class="btn btn-primary">Κλείστε μια πρώτη συνάντηση</a>

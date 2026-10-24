@@ -361,13 +361,18 @@ section { padding: 5.5rem 0; }
 /* Λογότυπο και «THERAPY VOICES» (Playfair Display, η πιο κοντινή ελεύθερη στη The Seasons) */
 @font-face { font-family: 'Playfair Wordmark'; font-style: normal; font-weight: 500; font-display: swap;
   src: url(./fonts/playfair-wordmark.woff) format('woff'); }
-.intro-brand { display: grid; justify-items: center; gap: 1.1rem; align-self: start; }
-.intro-logo { width: min(240px, 100%); }
+/* Πρώτη σειρά: λογότυπο και όνομα στην ίδια ευθεία */
+.intro-head {
+  grid-column: 1 / -1; display: flex; align-items: center;
+  gap: clamp(2rem, 4.5vw, 4rem);
+}
+.intro-brand { flex: none; display: grid; justify-items: center; gap: .8rem; }
+.intro-logo { width: clamp(150px, 15vw, 190px); }
 .intro-logo img { width: 100%; height: auto; }
 .wordmark {
   margin: 0; text-align: center; white-space: nowrap;
   font-family: 'Playfair Wordmark', 'Playfair Display', Georgia, serif; font-weight: 500;
-  font-size: clamp(1.2rem, 1.9vw, 1.5rem); letter-spacing: .14em; text-transform: uppercase;
+  font-size: clamp(.95rem, 1.25vw, 1.1rem); letter-spacing: .14em; text-transform: uppercase;
 }
 .wordmark .wm-a { color: var(--wm-green); }
 .wordmark .wm-b { color: var(--wm-tan); }
@@ -383,7 +388,7 @@ section { padding: 5.5rem 0; }
 .intro-titles span + span { color: var(--plum); }
 .intro-divider { grid-column: 1 / -1; height: 1px; background: var(--rule); }
 .about-text { align-self: start; }
-.intro .portrait { align-self: center; }
+.intro .portrait { align-self: start; }
 
 /* Το όνομα ανεβαίνει γράμμα-γράμμα, με απαλό θόλωμα που καθαρίζει */
 [data-letters] .lw { display: inline-block; white-space: nowrap; }
@@ -422,8 +427,9 @@ section { padding: 5.5rem 0; }
 @media (max-width: 900px) {
   .intro { padding: 2rem 0 4rem; }
   .intro-grid { grid-template-columns: 1fr; row-gap: 2rem; }
-  .intro-brand { justify-self: center; }
-  .intro-logo { width: min(200px, 55vw); }
+  .intro-head { flex-direction: column; align-items: flex-start; gap: 1.6rem; }
+  .intro-brand { align-self: center; }
+  .intro-logo { width: 150px; }
   .intro-name { font-size: clamp(2.5rem, 11vw, 3.4rem); }
   .intro .portrait { max-width: 280px; }
 }
@@ -754,55 +760,58 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
 <main id="main">
 
   <!-- ============================ ΑΡΧΗ + ΠΟΙΑ ΕΙΜΑΙ ============================
-       Μία ενότητα, δύο σειρές στο ίδιο πλέγμα: η φωτογραφία δίπλα στο όνομα και τους
-       τίτλους, και από κάτω το λογότυπο με το «Therapy Voices» δίπλα στο βιογραφικό -->
+       Μία ενότητα, δύο σειρές: πρώτα το λογότυπο (μικρό) αριστερά και το όνομα με τους
+       τίτλους δεξιά, στην ίδια ευθεία· από κάτω η φωτογραφία αριστερά και το βιογραφικό δεξιά -->
   <section class="intro" id="top">
     <div class="wrap intro-grid">
-      <div class="portrait">
-        <img src="./img/katerina.jpg" alt="Κατερίνα Λαζαρίδου" width="680" height="850" fetchpriority="high" decoding="async">
-      </div>
-      <div class="intro-text">
-        <h1 class="intro-name" data-letters>Κατερίνα Λαζαρίδου</h1>
-        <script>tvLetters(document.querySelector('.intro-name'));</script>
-        <p class="intro-titles"><span>Κλινική Ψυχολόγος MSc, ΑΠΘ</span><span>Συστημική Ψυχοθεραπεύτρια</span></p>
-        <p class="intro-sub">Στη Θεσσαλονίκη ή διαδικτυακά,<br>
-          <span class="sr-only">για ενήλικες, παιδιά και εφήβους, ζευγάρια και οικογένειες.</span>
-          <span class="rotate-line" aria-hidden="true">για <span class="rotate"><span class="on">ενήλικες</span><span>παιδιά και εφήβους</span><span>ζευγάρια</span><span>οικογένειες</span></span></span>
-        </p>
-        <div class="btn-row intro-actions">
-          <a href="#contact" class="btn btn-primary">Κλείστε μια πρώτη συνάντηση</a>
+      <div class="intro-head">
+        <div class="intro-brand">
+          <picture class="intro-logo">
+            <source srcset="./img/logo-2-420.webp 420w, ./img/logo-2.webp 640w"
+                    sizes="(max-width: 900px) 150px, 190px" type="image/webp">
+            <img src="./img/logo-2.png" alt="Λογότυπο Therapy Voices: δύο άνθρωποι που μιλούν, με πεταλούδες ανάμεσά τους"
+                 width="640" height="581" fetchpriority="high">
+          </picture>
+          <p class="wordmark"><span class="wm-a">Therapy</span> <span class="wm-b">Voices</span></p>
+        </div>
+        <div class="intro-text">
+          <h1 class="intro-name" data-letters>Κατερίνα Λαζαρίδου</h1>
+          <script>tvLetters(document.querySelector('.intro-name'));</script>
+          <p class="intro-titles"><span>Κλινική Ψυχολόγος MSc, ΑΠΘ</span><span>Συστημική Ψυχοθεραπεύτρια</span></p>
+          <p class="intro-sub">Στη Θεσσαλονίκη ή διαδικτυακά,<br>
+            <span class="sr-only">για ενήλικες, παιδιά και εφήβους, ζευγάρια και οικογένειες.</span>
+            <span class="rotate-line" aria-hidden="true">για <span class="rotate"><span class="on">ενήλικες</span><span>παιδιά και εφήβους</span><span>ζευγάρια</span><span>οικογένειες</span></span></span>
+          </p>
+          <div class="btn-row intro-actions">
+            <a href="#contact" class="btn btn-primary">Κλείστε μια πρώτη συνάντηση</a>
+          </div>
         </div>
       </div>
 
       <div class="intro-divider" id="about" aria-hidden="true"></div>
 
-      <div class="intro-brand">
-        <picture class="intro-logo">
-          <source srcset="./img/logo-2-420.webp 420w, ./img/logo-2.webp 640w"
-                  sizes="(max-width: 900px) min(200px, 55vw), 240px" type="image/webp">
-          <img src="./img/logo-2.png" alt="Λογότυπο Therapy Voices: δύο άνθρωποι που μιλούν, με πεταλούδες ανάμεσά τους"
-               width="640" height="581" loading="lazy" decoding="async">
-        </picture>
-        <p class="wordmark"><span class="wm-a">Therapy</span> <span class="wm-b">Voices</span></p>
+      <div class="portrait">
+        <img src="./img/katerina.jpg" alt="Κατερίνα Λαζαρίδου" width="680" height="850" loading="lazy" decoding="async">
       </div>
-      <div class="about-text">
-        <h2 class="sr-only">Ποια είμαι</h2>
-        <div class="measure">
-          <p class="lead">Είμαι ψυχολόγος και εκπαιδευμένη στη συστημική ψυχοθεραπεία.
-          Ζω και εργάζομαι στη Θεσσαλονίκη.</p>
 
-          <p>Στη δουλειά μου με απασχολεί λιγότερο το τι «έχει» κάποιος και περισσότερο
+      <div class="about-text">
+        <h2 class="sr-only">Ποια είναι η Κατερίνα</h2>
+        <div class="measure">
+          <p class="lead">Η Κατερίνα Λαζαρίδου είναι κλινική ψυχολόγος και εκπαιδευμένη στη
+          συστημική ψυχοθεραπεία. Ζει και εργάζεται στη Θεσσαλονίκη.</p>
+
+          <p>Στη δουλειά της την απασχολεί λιγότερο το τι «έχει» κάποιος και περισσότερο
           το πώς ζει: μέσα σε ποιες σχέσεις, ποιες υποχρεώσεις και ποιες ιστορίες που
           κουβαλάει από την οικογένειά του. Οι δυσκολίες σπάνια ανήκουν σε ένα μόνο άτομο —
           συνήθως έχουν να κάνουν με το πώς συνδεόμαστε με τους γύρω μας.</p>
 
-          <p>Τα τελευταία χρόνια εργάζομαι με παιδιά και εφήβους στο Ελληνικό Παιδικό Χωριό,
-          όπου στηρίζω και οικογένειες στη διαδικασία της αναδοχής και της υιοθεσίας.
-          Παράλληλα δουλεύω με ενήλικες και ζευγάρια.</p>
+          <p>Τα τελευταία χρόνια εργάζεται με παιδιά και εφήβους στο Ελληνικό Παιδικό Χωριό,
+          όπου στηρίζει και οικογένειες στη διαδικασία της αναδοχής και της υιοθεσίας.
+          Παράλληλα δουλεύει με ενήλικες και ζευγάρια.</p>
 
-          <p>Έχω περάσει από πλαίσια ψυχικής υγείας που με δίδαξαν πολλά — το Ψυχιατρικό
+          <p>Έχει περάσει από πλαίσια ψυχικής υγείας που τη δίδαξαν πολλά — το Ψυχιατρικό
           Νοσοκομείο Θεσσαλονίκης, το Κέντρο Ψυχικής Υγείας Δυτικού Τομέα, το Εργαστήριο
-          Εφαρμοσμένης Ψυχολογίας του ΑΠΘ — και έχω συμμετάσχει σε έρευνα για την ψυχική
+          Εφαρμοσμένης Ψυχολογίας του ΑΠΘ — και έχει συμμετάσχει σε έρευνα για την ψυχική
           υγεία των νέων στο University of Birmingham.</p>
         </div>
 

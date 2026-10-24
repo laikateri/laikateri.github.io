@@ -747,21 +747,18 @@ button.btn { font-family: var(--sans); }
 
 /* Γραμμές για ώρες κρίσης: ήρεμο, ορατό, όχι τρομακτικό */
 .crisis {
-  display: flex; gap: 1.1rem; align-items: flex-start;
-  max-width: 42rem; margin: 3.5rem auto 0; padding: 1.5rem 1.6rem;
+  max-width: 42rem; margin: 0 auto; padding: 1.6rem 1.8rem;
   background: var(--surface); border: 1px solid var(--rule-soft);
   border-left: 3px solid var(--plum); border-radius: 14px;
 }
-.crisis > svg { width: 24px; height: 24px; flex: none; margin-top: .15rem; fill: none; stroke: var(--plum);
-                stroke-width: 1.6; stroke-linejoin: round; }
-.crisis h3 { font-size: 1.02rem; margin-bottom: .35rem; }
+.crisis-sec { padding: 4.5rem 0; }
+.crisis h3 { font-size: 1.1rem; margin-bottom: .45rem; }
 .crisis p { font-size: .93rem; margin-bottom: .7rem; }
 .crisis ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; font-size: .93rem; }
 .crisis li { display: grid; grid-template-columns: 5.4em 1fr; gap: .4rem; align-items: baseline; }
 .crisis-nums { color: var(--plum); }
 @media (max-width: 600px) {
   .crisis { padding: 1.3rem 1.2rem; }
-  .crisis > svg { display: none; }
   .crisis li { grid-template-columns: 1fr; gap: .1rem; }
 }
 .crisis-note { font-size: .86rem; color: var(--ink-3); margin: 1rem 0 0; padding-top: .9rem; border-top: 1px solid var(--rule-soft); }
@@ -1230,9 +1227,13 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
         <li style="--x:23.84%;--y:77.15%;--ux:-0.865;--uy:0.502;--i:7">Μεταβάσεις ζωής</li>
         </ul>
       </div>
+    </div>
+  </section>
+  <!-- ============================ ΕΚΤΑΚΤΗ ΑΝΑΓΚΗ ============================ -->
+  <section class="band crisis-sec">
+    <div class="wrap">
       <!-- Για ώρες κρίσης: η θεραπεύτρια δεν απαντά πάντα αμέσως. Οι αριθμοί ελέγχθηκαν τον Οκτώβριο 2026 -->
       <aside class="crisis" aria-labelledby="crisis-h">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.2-9.4C1.6 8 3.9 4.5 7.4 4.5c2 0 3.6 1.1 4.6 2.6 1-1.5 2.6-2.6 4.6-2.6 3.5 0 5.8 3.5 4.6 7.1C19.5 16.4 12 21 12 21z"/></svg>
         <div>
           <h3 id="crisis-h">Σε περίπτωση έκτακτης ανάγκης</h3>
           <p>Εάν αντιμετωπίζετε μια επείγουσα κατάσταση ψυχικής υγείας, μπορείτε να
@@ -1271,7 +1272,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
           <span class="way-ic">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg>
           </span>
-          <span class="way-k">Για ραντεβού</span>
+          <span class="way-k">Τηλέφωνο</span>
           <span class="way-v">+30 697 872 1941</span>
         </a>
 
@@ -1287,7 +1288,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
           <span class="way-ic">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
           </span>
-          <span class="way-k">Μήνυμα στο Instagram</span>
+          <span class="way-k">Instagram</span>
           <span class="way-v">@therapy.voices</span>
         </a>
       </div>

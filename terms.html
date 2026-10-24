@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Όροι χρήσης | Κατερίνα Λαζαρίδου</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="./favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="./fonts/fonts.css">
+<script>
+// Ίδια μέρα/νύχτα με την αρχική σελίδα
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('tv-theme'); } catch (e) {}
+  document.documentElement.setAttribute('data-theme', t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+})();
+</script>
+<style>
+:root {
+  --paper: #FAF9F6; --ink: #2E2629; --ink-2: #574B51; --ink-3: #6F6468;
+  --plum: #7A5560; --sage: #4F6F58; --rule: #E2DAD6;
+  color-scheme: light dark;
+}
+:root[data-theme="dark"] { --paper: #1B1719; --ink: #F2ECEA; --ink-2: #D3C8CC; --ink-3: #A99DA2;
+                           --plum: #D4A5B1; --sage: #93B99E; --rule: #3A3235; color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink-2);
+  font: 400 1.04rem/1.72 'Manrope', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: 42rem; margin: 0 auto; padding: 3rem 1.4rem 5rem; }
+h1, h2 { font-family: 'Manrope', -apple-system, 'Segoe UI', system-ui, sans-serif; font-weight: 600; color: #4B5D45; letter-spacing: -.02em; }
+[data-theme="dark"] h1, [data-theme="dark"] h2 { color: #A3BA9A; }
+h1 { font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.15; margin: 1.6rem 0 .6rem; }
+h2 { font-size: 1.3rem; margin: 2.2rem 0 .5rem; }
+p, li { margin: 0 0 .9rem; }
+a { color: var(--plum); text-underline-offset: .18em; }
+.back { font-weight: 600; text-decoration: none; color: var(--sage); }
+.back:hover { text-decoration: underline; }
+.meta { color: var(--ink-3); font-size: .92rem; }
+ul { padding-left: 1.2rem; }
+.box { background: color-mix(in srgb, var(--sage) 10%, transparent); border-left: 3px solid var(--sage);
+       border-radius: 8px; padding: .9rem 1.1rem; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: .4rem 0 1rem; }
+th, td { text-align: left; vertical-align: top; padding: .6rem .5rem; border-bottom: 1px solid var(--rule); }
+th { color: var(--ink); font-weight: 600; }
+code { font-size: .88em; }
+@media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; }
+  td { border: 0; padding: .2rem 0; } tr { border-bottom: 1px solid var(--rule); padding: .6rem 0; } }
+:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="<main>
+  <a class="back" href="./">← Αρχική</a>
+
+  <h1>Όροι χρήσης και νομικές πληροφορίες</h1>
+  <p class="meta">Τελευταία ενημέρωση: Οκτώβριος 2026</p>
+
+  <h2>1. Ποια παρέχει τις υπηρεσίες</h2>
+  <p><b>Κατερίνα Λαζαρίδου</b>, Κλινική Ψυχολόγος MSc (ΑΠΘ), Συστημική Ψυχοθεραπεύτρια<br>
+  Διακριτικός τίτλος: Therapy Voices<br>
+  Βασιλέως Ηρακλείου 14, 546 25 Θεσσαλονίκη<br>
+  <a href="mailto:therapy.voices@outlook.com">therapy.voices@outlook.com</a> ·
+  <a href="tel:+306978721941">+30 697 872 1941</a></p>
+  <ul>
+    <li><b>Επαγγελματικός τίτλος:</b> Ψυχολόγος, με άδεια ασκήσεως επαγγέλματος στην Ελλάδα.<!-- TODO: αριθμός άδειας και αρχή έκδοσης, όταν τα δώσει η Κατερίνα --></li>
+    <li><b>Σπουδές:</b> Πτυχίο Ψυχολογίας και MSc Κλινικής Ψυχολογίας &amp; Νευροψυχολογίας, Αριστοτέλειο Πανεπιστήμιο Θεσσαλονίκης.</li>
+    <li><b>Εκπαίδευση:</b> Τετραετής εκπαίδευση στη Συστημική Ψυχοθεραπεία και Συμβουλευτική, Κε.Σ.Με.Θ.</li>
+    <li><b>Μέλος:</b> Τακτικό μέλος της Συστημικής Εταιρείας Βορείου Ελλάδος.</li>
+    <li>Η άσκηση του επαγγέλματος διέπεται από τον ν. 991/1979 και τον κώδικα δεοντολογίας των ψυχολόγων.</li>
+  </ul>
+
+  <h2>2. Τι είναι αυτός ο ιστότοπος</h2>
+  <p>Χρησιμοποιώντας τον ιστότοπο αποδέχεστε τους όρους αυτούς και την
+  <a href="./privacy.html">Πολιτική απορρήτου και cookies</a>.</p>
+  <p>Ο ιστότοπος therapy-voices.com δίνει πληροφορίες για τις υπηρεσίες ψυχοθεραπείας και
+  συμβουλευτικής που προσφέρω και για το πώς μπορείτε να επικοινωνήσετε μαζί μου. Το
+  περιεχόμενό του είναι <b>ενημερωτικό</b>: δεν αποτελεί διάγνωση, θεραπεία ή εξατομικευμένη
+  συμβουλή και δεν υποκαθιστά την προσωπική επαφή με ειδικό ψυχικής υγείας.</p>
+
+  <h2>3. Δεν είναι υπηρεσία έκτακτης ανάγκης</h2>
+  <p>Ο ιστότοπος, το e-mail και τα μηνύματα στο Instagram δεν παρακολουθούνται συνεχώς και
+  <b>δεν είναι κατάλληλα για επείγουσες καταστάσεις</b>. Αν εσείς ή κάποιος γύρω σας κινδυνεύει:</p>
+  <ul>
+    <li><a href="tel:10306"><b>10306</b></a> – Εθνική Γραμμή Ψυχοκοινωνικής Υποστήριξης, 24 ώρες, δωρεάν και ανώνυμα</li>
+    <li><a href="tel:1018"><b>1018</b></a> – Γραμμή Παρέμβασης για την Αυτοκτονία, 24 ώρες</li>
+    <li><a href="tel:112"><b>112</b></a> / <a href="tel:166"><b>166</b></a> – Άμεση ιατρική βοήθεια</li>
+  </ul>
+
+  <h2>4. Πνευματικά δικαιώματα</h2>
+  <p>Τα κείμενα, το λογότυπο και το όνομα «Therapy Voices», τα σχέδια και οι αναρτήσεις που
+  εμφανίζονται στον ιστότοπο ανήκουν στην Κατερίνα Λαζαρίδου ή στους δικαιούχους τους και
+  προστατεύονται από τη νομοθεσία για την πνευματική ιδιοκτησία.</p>
+  <ul>
+    <li><b>Επιτρέπεται</b> η προβολή και εκτύπωση για προσωπική χρήση και η κοινοποίηση συνδέσμων προς τον ιστότοπο.</li>
+    <li><b>Δεν επιτρέπεται</b> η αναπαραγωγή, τροποποίηση ή εμπορική χρήση του περιεχομένου χωρίς γραπτή άδεια.</li>
+  </ul>
+
+  <h2>5. Σύνδεσμοι προς άλλους ιστότοπους</h2>
+  <p>Οι σύνδεσμοι προς Instagram, LinkedIn, Google Maps και άλλες υπηρεσίες ανοίγουν ιστότοπους
+  τρίτων, για το περιεχόμενο και την πολιτική απορρήτου των οποίων δεν είμαι υπεύθυνη.</p>
+
+  <h2>6. Ευθύνη και διαθεσιμότητα</h2>
+  <p>Φροντίζω οι πληροφορίες του ιστότοπου να είναι ακριβείς και επίκαιρες, χωρίς όμως να
+  εγγυώμαι ότι είναι πάντα πλήρεις. Ο ιστότοπος μπορεί κατά διαστήματα να μην είναι διαθέσιμος
+  λόγω συντήρησης ή τεχνικών προβλημάτων.</p>
+  <p>Χρησιμοποιείτε τον ιστότοπο μόνο για νόμιμους σκοπούς και χωρίς να εμποδίζετε τη λειτουργία
+  του ή τη χρήση του από άλλους.</p>
+
+  <h2>7. Προσωπικά δεδομένα</h2>
+  <p>Για το πώς χειρίζομαι τα στοιχεία σας και για τα cookies, δείτε την
+  <a href="./privacy.html">Πολιτική απορρήτου και cookies</a>.</p>
+
+  <h2>8. Αλλαγές</h2>
+  <p>Οι όροι μπορεί να ενημερώνονται. Η νέα εκδοχή ισχύει από τη δημοσίευσή της εδώ, με νέα
+  ημερομηνία.</p>
+
+  <h2>9. Εφαρμοστέο δίκαιο</h2>
+  <p>Για τους όρους αυτούς ισχύει το ελληνικό δίκαιο. Αρμόδια είναι τα δικαστήρια της
+  Θεσσαλονίκης.</p>
+</main>

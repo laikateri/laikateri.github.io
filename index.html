@@ -207,6 +207,7 @@ img { max-width: 100%; height: auto; display: block; }
   transition: top .2s;
 }
 .skip:focus { top: 0; }
+[tabindex="-1"]:focus { outline: none; }
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
@@ -274,6 +275,8 @@ img { max-width: 100%; height: auto; display: block; }
    Τυπογραφία — Manrope παντού: τίτλοι πιο έντονοι, κείμενο κανονικό
    ============================================================ */
 h1, h2, h3 { color: var(--ink); text-wrap: balance; }
+/* οι τίτλοι στο πράσινο του ονόματος */
+h2, h3 { color: var(--name-green); }
 h1, h2 { font-family: var(--sans); font-weight: 600; letter-spacing: -.02em; }
 h1 { font-size: clamp(2.4rem, 5.2vw, 3.4rem); line-height: 1.08; margin: 0 0 .7rem; }
 h2 { font-size: clamp(1.75rem, 3.3vw, 2.3rem); line-height: 1.18; margin: 0 0 .5rem; }
@@ -288,15 +291,35 @@ section { padding: 5.5rem 0; }
 .band { background: var(--band); }
 .band-sage { background: var(--sage-band); }
 
-.section-head { max-width: 40rem; margin-bottom: 3rem; }
+/* τίτλοι ενοτήτων στο κέντρο· τα μεγάλα κείμενα μένουν σε κεντραρισμένη στήλη, στοιχισμένα αριστερά για να διαβάζονται άνετα */
+.section-head { max-width: 40rem; margin: 0 auto 3rem; text-align: center; }
+/* Προσέγγιση: το κείμενο αριστερά και μια ανάρτηση του therapy.voices δίπλα */
+.approach-grid {
+  display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 20rem);
+  justify-content: center; align-items: center; gap: clamp(2.5rem, 6vw, 5rem);
+}
+.post { margin: 0; }
+.post a { display: block; border-radius: 14px; overflow: hidden;
+          box-shadow: 0 22px 50px -28px rgba(60, 86, 68, .45);
+          outline: 1.5px solid color-mix(in srgb, var(--sage) 70%, transparent); outline-offset: 10px;
+          transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.post a:hover { transform: translateY(-4px); }
+.post img { display: block; width: 100%; height: auto; }
+.post figcaption { margin-top: 1.4rem; text-align: center; font-size: .9rem; font-weight: 500; color: var(--ink-3); }
+@media (max-width: 900px) {
+  .approach-grid { grid-template-columns: 1fr; }
+  .post { max-width: 300px; justify-self: center; }
+}
 .section-head p { color: var(--ink-2); margin-top: .7rem; }
 
 /* ============================================================
    Hero / Ποια είμαι
    ============================================================ */
+/* κάδρο: λεπτό πράσινο περίγραμμα σε απόσταση γύρω από τη φωτογραφία */
 .portrait {
   border-radius: 14px; overflow: hidden;
   box-shadow: 0 22px 50px -28px rgba(60, 86, 68, .45);
+  outline: 1.5px solid color-mix(in srgb, var(--sage) 70%, transparent); outline-offset: 10px;
 }
 
 .creds { list-style: none; margin: 1.8rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--rule); }
@@ -453,7 +476,7 @@ section { padding: 5.5rem 0; }
   .intro-logo { width: 160px; }
   .intro-name { font-size: clamp(1.9rem, 8.6vw, 2.6rem); white-space: normal; }
   .intro-titles { font-size: clamp(1.1rem, 4.8vw, 1.35rem); }
-  .intro .portrait { max-width: 280px; }
+  .intro .portrait { max-width: 280px; justify-self: center; }
 }
 
 /* ============================================================
@@ -918,6 +941,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
       <div class="section-head">
         <h2>Τι σημαίνει συστημική ψυχοθεραπεία</h2>
       </div>
+      <div class="approach-grid">
       <div class="measure">
         <p>Η συστημική ψυχοθεραπεία είναι μια προσέγγιση που δεν βλέπει το άτομο απομονωμένα,
         αλλά μέσα στο κοινωνικό και σχεσιακό του πλαίσιο. Ξεκινά, δηλαδή, από μια απλή
@@ -934,6 +958,15 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
         στρέψουμε την προσοχή μας σε όσα συμβαίνουν μέσα στο σύστημα, να αναγνωρίσουμε τις
         ανάγκες που αναδύονται και να διερευνήσουμε τι χρειάζεται να αλλάξει, ώστε το σύστημα
         να λειτουργεί με έναν πιο λειτουργικό τρόπο.</p>
+      </div>
+      <figure class="post">
+        <a href="https://www.instagram.com/therapy.voices/" target="_blank" rel="noopener">
+          <img src="./img/post-reminder-800.webp" srcset="./img/post-reminder-480.webp 480w, ./img/post-reminder-800.webp 800w"
+               sizes="(max-width: 900px) 300px, 320px" width="800" height="1000" loading="lazy" decoding="async"
+               alt="Ανάρτηση «Reminder»: Τα συμπτώματά σου δεν είναι εχθροί σου, όσο κι αν σε δυσκολεύουν. Άκουσε τι θέλουν να σου πουν για σένα!">
+        </a>
+        <figcaption>από το therapy.voices</figcaption>
+      </figure>
       </div>
     </div>
   </section>
@@ -1287,6 +1320,27 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
         b.style.transform = 'translate(' + dx * .18 + 'px,' + dy * .3 + 'px)';
       });
       b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
+  }
+
+  // Οι σύνδεσμοι του μενού πηγαίνουν στην ενότητα χωρίς να γράφουν #about κτλ. στη διεύθυνση
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var id = a.getAttribute('href').slice(1);
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    if (!target.hasAttribute('tabindex') && !target.matches('a, button, input, textarea, select')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  });
+  // αν κάποιος ανοίξει παλιό σύνδεσμο με #, η σελίδα πάει εκεί και η διεύθυνση καθαρίζει
+  if (location.hash && history.replaceState) {
+    addEventListener('load', function () {
+      var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      history.replaceState(null, '', location.pathname + location.search);
+      if (t) t.scrollIntoView({ behavior: 'instant' });
     });
   }
 

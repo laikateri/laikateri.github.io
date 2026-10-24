@@ -313,7 +313,7 @@ section { padding: 5.5rem 0; }
   display: inline-flex; align-items: center; gap: .5rem; min-height: 46px;
   padding: .78rem 1.55rem; border-radius: 999px;
   font-family: var(--sans); font-size: .93rem; font-weight: 600;
-  text-decoration: none; border: 1.5px solid transparent; cursor: pointer;
+  text-decoration: none; border: 1.5px solid transparent;
   transition: background-color .2s, border-color .2s, color .2s;
 }
 .btn-primary { background: var(--sage); color: var(--on-sage); }
@@ -466,11 +466,10 @@ section { padding: 5.5rem 0; }
 .change-art > g[font-family] { fill: var(--sage); }
 .change-cap {
   text-align: center; font-weight: 500;
-  font-size: .95rem; color: var(--ink-3); margin-top: 1.2rem;
+  font-size: .9rem; color: var(--ink-3); margin: .9rem 0 -2.5rem;
 }
-.change-cap a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule);
-                text-underline-offset: .22em; transition: color .2s, text-decoration-color .2s; }
-.change-cap a:hover { color: var(--sage); text-decoration-color: currentColor; }
+.change-cap a { color: inherit; text-decoration: none; transition: color .2s; }
+.change-cap a:hover { color: var(--sage); }
 /* ============================================================
    Υπηρεσίες — τέσσερις ισότιμες, όχι σειρά
    ============================================================ */
@@ -603,7 +602,7 @@ section { padding: 5.5rem 0; }
 .theme-toggle {
   display: grid; place-items: center; width: 38px; height: 38px; padding: 0;
   border-radius: 50%; border: 1.5px solid var(--rule); background: transparent;
-  color: var(--ink-2); cursor: pointer; transition: border-color .2s, color .2s, transform .4s;
+  color: var(--ink-2); transition: border-color .2s, color .2s, transform .4s;
 }
 .theme-toggle:hover { border-color: var(--sage); color: var(--sage); }
 .theme-toggle:active { transform: rotate(-30deg); }
@@ -613,28 +612,10 @@ section { padding: 5.5rem 0; }
 [data-theme="dark"] .theme-toggle .sun { display: block; }
 [data-theme="dark"] .theme-toggle .moon { display: none; }
 
-/* Κέρσορας: μια μικρή κουκκίδα που ακολουθεί ακριβώς, κι ένας λεπτός δακτύλιος που
-   έρχεται λίγο πιο αργά. Πάνω σε κουμπιά ο δακτύλιος παίρνει το σχήμα τους. Μόνο με ποντίκι */
-html.custom-cursor, html.custom-cursor * { cursor: none !important; }
-.cursor-dot, .cursor-ring {
-  position: fixed; left: 0; top: 0; z-index: 400; pointer-events: none;
-  opacity: 0; transition: opacity .25s ease;
-}
-.cursor-dot {
-  width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%;
-  background: var(--ink);
-}
-.cursor-ring {
-  width: 36px; height: 36px; border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
-  transition: opacity .25s ease, width .3s cubic-bezier(.2,.7,.2,1), height .3s cubic-bezier(.2,.7,.2,1),
-              border-color .25s, background-color .25s;
-}
-html.cursor-on .cursor-dot, html.cursor-on .cursor-ring { opacity: 1; }
-html.cursor-link .cursor-ring { width: 56px; height: 56px; border-color: var(--sage); background: var(--sage-soft); }
-html.cursor-link .cursor-dot, html.cursor-hug .cursor-dot { opacity: 0; }
-html.cursor-hug .cursor-ring { border-color: var(--sage); background: transparent; }
-html.cursor-down .cursor-ring { border-color: var(--sage-deep); }
+/* Κέρσορας: το κανονικό βελάκι, απλώς στο πράσινο του site (με λευκό περίγραμμα για να
+   φαίνεται και στη νυχτερινή έκδοση). Πάνω σε συνδέσμους το χεράκι, επίσης πράσινο */
+html { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' viewBox='0 0 22 26'%3E%3Cpath d='M3 2.5v18.2l4.6-4.4 3 7 3.2-1.4-3-6.9h6.4z' fill='%234F6F58' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto; }
+a, button, summary, label, [role="button"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='26' viewBox='0 0 24 26'%3E%3Cpath d='M8.5 2.6c1 0 1.8.8 1.8 1.8v6.3l.1-.9c0-1 .8-1.7 1.8-1.7s1.7.8 1.7 1.7v1.1c.1-.9.9-1.5 1.8-1.5 1 0 1.7.8 1.7 1.7v1.3c.2-.8.9-1.3 1.7-1.3 1 0 1.7.8 1.7 1.7v5.6c0 3.7-2.6 6.4-6.4 6.4h-1.7c-2.2 0-3.9-1-5.1-2.8l-3.6-5.4c-.6-.9-.3-2 .6-2.5.8-.4 1.8-.2 2.3.5l.9 1.3V4.4c0-1 .8-1.8 1.7-1.8z' fill='%234F6F58' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 8 2, pointer; }
 .magnetic { transition: transform .35s cubic-bezier(.2,.7,.2,1), background-color .2s, border-color .2s, color .2s; }
 
 /* Το γραφείο: στοιχεία αριστερά, χάρτης δεξιά */
@@ -736,6 +717,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
   .step::before { position: absolute; left: 0; top: 0; margin: 0; }
   .services, .topics, .ways { grid-template-columns: 1fr; }
   section { padding: 4rem 0; }
+  .change-cap { margin-bottom: -1.5rem; }
   .wrap, .nav-in { padding: 0 1.4rem; }
   .foot-in { flex-direction: column; align-items: flex-start; }
   .foot-side { text-align: left; }
@@ -925,9 +907,10 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
     <text class="words w3"><textPath href="#p3" startOffset="12%">ΓΡΑΜΜΙΚΑ</textPath></text>
   </g>
 </svg>
-      <p class="change-cap"><a href="https://www.instagram.com/therapy.voices/" target="_blank" rel="noopener">από το therapy.voices</a></p>
     </div>
   </section>
+  <!-- η πηγή του σχεδίου, κάτω από το πράσινο πλαίσιο ώστε να μην πατάει πάνω στο σχέδιο -->
+  <p class="change-cap"><a href="https://www.instagram.com/therapy.voices/" target="_blank" rel="noopener">από το therapy.voices</a></p>
 
   <!-- ============================ ΠΡΟΣΕΓΓΙΣΗ ============================ -->
   <section id="approach">
@@ -1291,57 +1274,8 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
     portrait.addEventListener('pointerleave', function () { portrait.style.transform = ''; });
   }
 
-  // Επαγγελματικός κέρσορας + μαγνητικά κουμπιά (μόνο με ποντίκι, όχι σε αφή)
+  // Μαγνητικά κουμπιά: τραβιούνται λίγο προς τον κέρσορα (μόνο με ποντίκι, όχι σε αφή)
   if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    var root = document.documentElement;
-    var dot = document.createElement('div'), ring = document.createElement('div');
-    dot.className = 'cursor-dot'; ring.className = 'cursor-ring';
-    dot.setAttribute('aria-hidden', 'true'); ring.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(dot); document.body.appendChild(ring);
-    root.classList.add('custom-cursor');
-
-    var mx = -100, my = -100, rx = -100, ry = -100, hug = null, cRaf = 0;
-    var size = function () { return root.classList.contains('cursor-link') ? 56 : 36; };
-    var tick = function () {
-      var tx = mx, ty = my, w, h;
-      if (hug) {
-        // ο δακτύλιος «αγκαλιάζει» το κουμπί και ακολουθεί το μαγνητικό του τράβηγμα
-        var r = hug.getBoundingClientRect();
-        tx = r.left + r.width / 2; ty = r.top + r.height / 2;
-        w = r.width + 10; h = r.height + 10;
-        ring.style.width = w + 'px'; ring.style.height = h + 'px';
-      } else {
-        w = h = size();
-        ring.style.width = ring.style.height = '';
-      }
-      rx += (tx - rx) * .2; ry += (ty - ry) * .2;
-      var press = root.classList.contains('cursor-down') ? .88 : 1;
-      dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
-      ring.style.transform = 'translate(' + (rx - w / 2) + 'px,' + (ry - h / 2) + 'px) scale(' + press + ')';
-      cRaf = (hug || Math.abs(tx - rx) + Math.abs(ty - ry) > .2) ? requestAnimationFrame(tick) : 0;
-    };
-    var kick = function () { if (!cRaf) cRaf = requestAnimationFrame(tick); };
-
-    addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      if (!root.classList.contains('cursor-on')) { rx = e.clientX; ry = e.clientY; }
-      mx = e.clientX; my = e.clientY;
-      root.classList.add('cursor-on');
-      var t = e.target.closest ? e.target : null;
-      hug = t && t.closest('.magnetic');
-      root.classList.toggle('cursor-hug', !!hug);
-      root.classList.toggle('cursor-link', !hug && !!(t && t.closest('a, button, summary, label')));
-      kick();
-    }, { passive: true });
-    document.addEventListener('pointerdown', function () { root.classList.add('cursor-down'); kick(); });
-    document.addEventListener('pointerup', function () { root.classList.remove('cursor-down'); kick(); });
-    // εκτός παραθύρου ή μέσα στον χάρτη (ξεχωριστή σελίδα): κρύβεται
-    document.addEventListener('mouseleave', function () { root.classList.remove('cursor-on'); });
-    document.querySelectorAll('iframe').forEach(function (f) {
-      f.addEventListener('mouseenter', function () { root.classList.remove('cursor-on'); });
-    });
-
-    // Μαγνητικά κουμπιά: τραβιούνται λίγο προς τον κέρσορα
     document.querySelectorAll('.btn, .nav-cta').forEach(function (b) {
       b.classList.add('magnetic');
       b.addEventListener('pointermove', function (e) {

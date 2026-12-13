@@ -61,14 +61,13 @@
     "addressCountry": "GR"
   },
   "geo": { "@type": "GeoCoordinates", "latitude": 40.63606, "longitude": 22.93923 },
-  "hasMap": "https://www.google.com/maps/search/?api=1&query=Vasileos+Irakleiou+14,+Thessaloniki+546+25,+Greece",
+  "hasMap": "https://maps.google.com/?cid=17593398268531229342",
   "email": "mailto:therapy.voices@outlook.com",
   "telephone": "+306978721941",
   "url": "https://therapy-voices.com/",
   "image": "https://therapy-voices.com/katerina.jpg",
   "logo": "https://therapy-voices.com/img/logo-2.png",
   "sameAs": ["https://www.instagram.com/therapy.voices/", "https://gr.linkedin.com/in/katerina-lazaridou-53404a1a7", "https://maps.google.com/?cid=17593398268531229342"],
-  "hasMap": "https://maps.google.com/?cid=17593398268531229342",
   "knowsLanguage": ["el", "en"]
 }
 </script>
@@ -1300,7 +1299,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
       <div class="section-head">
         <h2>Το γραφείο</h2>
       </div>
-      <!-- Το γραφείο. Χάρτης Google Maps με αναζήτηση της ακριβούς διεύθυνσης -->
+      <!-- Το γραφείο. Οδηγίες, χάρτης και κουμπί προς το προφίλ της Κατερίνας στο Google Maps -->
       <div class="visit" id="office">
         <div class="visit-info">
           <span class="way-ic">
@@ -1308,9 +1307,13 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
           </span>
           <address>Βασιλέως Ηρακλείου 14<br>546 25 Θεσσαλονίκη</address>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Vasileos+Irakleiou+14,+Thessaloniki+546+25,+Greece" target="_blank" rel="noopener">
+            <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Vasileos+Irakleiou+14,+Thessaloniki+546+25,+Greece&amp;destination_place_id=ChIJ4cLKGMk5qBQRnsLG64JOKPQ" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5l17-7.5-7.5 17-2-7.5z"/></svg>
               Οδηγίες
+            </a>
+            <a class="btn btn-ghost" href="https://maps.google.com/?cid=17593398268531229342" target="_blank" rel="noopener" data-tip="Άνοιγμα στο Google Maps ↗">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              Google Maps
             </a>
             <button type="button" class="btn btn-ghost" data-copy="Βασιλέως Ηρακλείου 14, 546 25 Θεσσαλονίκη">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>
@@ -1320,7 +1323,7 @@ footer a:hover { color: var(--sage-deep); text-decoration: underline; }
         </div>
         <!-- Ο χάρτης της Google φορτώνει μόνο αφού το ζητήσει ο επισκέπτης: πριν από αυτό
              δεν φεύγει τίποτα προς την Google και δεν μπαίνουν cookies (γι' αυτό δεν χρειάζεται banner) -->
-        <div class="visit-map" data-map-src="https://www.google.com/maps?q=Vasileos+Irakleiou+14,+Thessaloniki+546+25,+Greece&amp;hl=el&amp;z=17&amp;output=embed">
+        <div class="visit-map" data-map-src="https://maps.google.com/maps?cid=17593398268531229342&amp;hl=el&amp;z=17&amp;output=embed">
           <div class="map-gate">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
             <button type="button" class="btn btn-primary map-load">Εμφάνιση χάρτη</button>

@@ -55,6 +55,7 @@ GitHub Pages δείχνει το `404.html`, που στέλνει τον επι
 | `CNAME` | Το domain για το GitHub Pages |
 | `robots.txt`, `sitemap.xml` | Για τη Google (Search Console): ποιες σελίδες υπάρχουν. Αν μπει νέα σελίδα, προστίθεται στο `sitemap.xml` |
 | `favicon.ico`, `favicon.png`, `apple-touch-icon.png` | Εικονίδια καρτέλας και κινητού (από το νέο λογότυπο) |
+| `favicon-48.png`, `favicon-192.png` | Το εικονίδιο που δείχνει η Google δίπλα στο αποτέλεσμα (θέλει τετράγωνο, πολλαπλάσιο των 48px) |
 
 ## Επικοινωνία στο site
 
